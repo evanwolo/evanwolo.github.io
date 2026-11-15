@@ -56,7 +56,7 @@ function formatDate(isoDate) {
   return `${day} ${MONTHS[Number(month) - 1]} ${year}`;
 }
 
-function buildProjectCard(project, index) {
+function buildProjectCard(project) {
   const { id, name, description } = project;
   const summaryText = project.summary || description;
   const technologies = project.technologies || [];
@@ -111,7 +111,6 @@ function buildProjectCard(project, index) {
       className: 'flip-front',
     },
     [
-      el('span', { className: 'number', textContent: String(index + 1).padStart(2, '0') }),
       heading,
     ]
   );
@@ -283,29 +282,31 @@ function renderExperience(experience) {
     const period = entry.startDate && entry.endDate
       ? el('p', { className: 'experience-period' }, [
         el('time', { datetime: entry.startDate, textContent: formatMonthYear(entry.startDate) }),
-        document.createTextNode(' \u2014 '),
+        el('span', { className: 'experience-period-divider', textContent: '\u2014' }),
         el('time', { datetime: entry.endDate, textContent: formatMonthYear(entry.endDate) }),
       ])
       : null;
     const heading = el('header', { className: 'experience-heading' }, [
-      el('p', { className: 'experience-organization', textContent: entry.organization }),
       el('h3', { id: titleId, textContent: entry.title }),
-      period,
-      entry.context ? el('p', { className: 'experience-scope', textContent: entry.context }) : null,
+      el('div', { className: 'experience-affiliation' }, [
+        el('p', { className: 'experience-organization', textContent: entry.organization }),
+        entry.context ? el('p', { className: 'experience-scope', textContent: entry.context }) : null,
+      ]),
     ]);
     const metrics = entry.metrics || [];
     return el('article', { className: 'experience-entry', 'aria-labelledby': titleId }, [
-      heading,
-      el('div', { className: 'experience-content' }, [
+      period,
+      el('div', { className: 'experience-record' }, [
+        heading,
+        (entry.highlights || []).length ? el('ul', { className: 'experience-highlights' },
+          entry.highlights.map((text) => el('li', { textContent: text }))
+        ) : null,
         metrics.length ? el('dl', { className: 'experience-metrics' }, metrics.map((item) =>
           el('div', {}, [
             el('dt', { textContent: item.label }),
             el('dd', { textContent: item.value }),
           ])
         )) : null,
-        (entry.highlights || []).length ? el('ul', { className: 'experience-highlights' },
-          entry.highlights.map((text) => el('li', { textContent: text }))
-        ) : null,
       ]),
     ]);
   });
@@ -400,7 +401,7 @@ async function init() {
 
     if (!projectsRes.ok) throw new Error(`Failed to load projects.json (${projectsRes.status})`);
     const projects = await projectsRes.json();
-    projectsList.replaceChildren(...projects.map((project, i) => buildProjectCard(project, i)));
+    projectsList.replaceChildren(...projects.map(buildProjectCard));
     renderProjectHero(projects);
     updateProjectRows();
 

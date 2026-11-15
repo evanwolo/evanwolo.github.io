@@ -1,0 +1,75 @@
+/* Dated resume entries, sized to the section rather than the viewport. */
+#experience-section { container: experience / inline-size; }
+.experience-list { border-block: 3px solid #444; }
+.experience-entry {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  column-gap: 18px;
+  padding-block: 22.5px;
+}
+.experience-entry + .experience-entry { border-top: 1px solid #bbb; }
+.experience-period {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6.75px;
+  padding-top: 3px;
+  color: var(--ink-secondary);
+  font-size: var(--type-small);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.experience-period time { white-space: nowrap; }
+.experience-period-divider { color: #999; font-weight: var(--weight-body); line-height: 0.6; }
+.experience-record {
+  grid-column: 2;
+  min-width: 0;
+  padding-left: 18px;
+  border-left: 1px solid #ccc;
+}
+.experience-heading { display: grid; gap: 6.75px; min-width: 0; }
+.experience-heading h3 {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.experience-affiliation { display: grid; gap: 2.25px; }
+.experience-organization { font-size: var(--type-small); font-weight: var(--weight-label); line-height: 1.4; }
+.experience-scope { color: var(--ink-secondary); font-size: var(--type-label); line-height: 1.4; }
+.experience-highlights {
+  display: grid;
+  gap: 9px;
+  margin: 15.75px 0 0;
+  padding-left: 18px;
+  color: var(--ink-secondary);
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+.experience-highlights li::marker { color: #888; }
+.experience-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+  margin: 18px 0 0;
+  padding-top: 13.5px;
+  border-top: 1px solid #ddd;
+}
+.experience-metrics > div { display: flex; align-items: baseline; gap: 4.5px; min-width: 0; }
+.experience-metrics dt { order: 1; color: var(--ink-secondary); font-size: var(--type-label); line-height: 1.4; }
+.experience-metrics dd { margin: 0; font-size: var(--type-small); font-weight: var(--weight-heading); font-variant-numeric: tabular-nums; line-height: 1.4; }
+@container experience (width < 480px) {
+  .experience-entry { grid-template-columns: minmax(0, 1fr); row-gap: 11.25px; padding-block: 18px; }
+  .experience-period { flex-direction: row; flex-wrap: wrap; align-items: baseline; padding-top: 0; font-size: var(--type-label); }
+  .experience-period-divider { line-height: inherit; }
+  .experience-record { grid-column: 1; padding-left: 0; border-left: 0; }
+}
+@media print {
+  .experience-period { color: #444; }
+  .experience-entry { break-inside: avoid; }
+}

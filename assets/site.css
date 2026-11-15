@@ -365,8 +365,8 @@ a:focus-visible {
   height: auto;
   transform: translateZ(1px);
   display: grid;
-  grid-template-columns: 29.25px minmax(0, 1fr);
-  grid-template-areas: "number heading";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "heading";
   align-items: start;
   gap: 11.25px;
   border: 0;
@@ -439,12 +439,11 @@ a:focus-visible {
 /* Experience and credentials share a spread, then stack on narrow screens. */
 .career-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--section-gap) 40.5px; align-items: start; min-width: 0; }
 .career-columns > section { min-width: 0; margin: 0; }
-#experience-section { container: experience / inline-size; }
 #education-section { container: credentials / inline-size; }
 #experience-section > .index-heading, #education-section > .index-heading {
   margin-bottom: 13.5px;
 }
-.experience-list, .education-list { border-top: 3px solid #444; }
+.education-list { border-top: 3px solid #444; }
 .education-entry {
   display: grid;
   grid-template-columns: 126px minmax(0, 1fr);
@@ -454,41 +453,7 @@ a:focus-visible {
   border-bottom: 1px solid #999;
 }
 .education-entry:last-child { border-bottom: 3px solid #444; }
-.experience-heading, .education-institution { min-width: 0; }
-.experience-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 22.5px;
-  padding: 20.25px 0 27px;
-  border-bottom: 3px solid #444;
-}
-.experience-organization {
-  margin-bottom: 6.75px;
-  color: var(--ink-secondary);
-  font-size: var(--type-label);
-  font-weight: var(--weight-label);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.experience-heading h3 {
-  max-width: 22ch;
-  margin: 0;
-  font-size: var(--type-feature);
-  font-weight: var(--weight-heading);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-.experience-period { margin-top: 9px; color: #733e36; font-size: var(--type-label); font-weight: var(--weight-label); font-variant-numeric: tabular-nums; }
-.experience-scope { max-width: 38ch; margin-top: 6.75px; color: var(--ink-secondary); font-size: var(--type-small); font-weight: var(--weight-body); }
-.experience-content { min-width: 0; }
-.experience-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 90px), 1fr)); gap: 13.5px; margin: 0; }
-.experience-metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-width: 0; }
-.experience-metrics dt { margin-top: 6.75px; color: var(--ink-secondary); font-size: var(--type-label); font-weight: var(--weight-label); line-height: 1.35; }
-.experience-metrics dd { margin: 0; font-size: var(--type-metric-small); font-weight: var(--weight-heading); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; line-height: 1; }
-.experience-highlights { max-width: 64ch; margin: 18px 0 0; padding-left: 20.25px; color: var(--ink-secondary); font-size: var(--type-body); }
-.experience-highlights:first-child { margin-top: 0; }
-.experience-highlights li + li { margin-top: 9px; }
+.education-institution { min-width: 0; }
 .education-institution { display: flex; align-items: flex-start; justify-content: center; padding-top: 3px; }
 .education-details { display: grid; gap: 13.5px; min-width: 0; }
 .education-degree-heading { display: grid; gap: 6.75px; }
@@ -507,9 +472,6 @@ a:focus-visible {
 .education-fields dd span { display: block; margin-top: 6.75px; color: var(--ink-secondary); font-size: var(--type-small); font-weight: var(--weight-body); letter-spacing: normal; }
 @media (width < 956.25px) {
   .career-columns { grid-template-columns: minmax(0, 1fr); }
-}
-@container experience (width < 600px) {
-  .experience-entry { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
 @container credentials (width >= 600px) {
   .education-entry { grid-template-columns: 153px minmax(0, 1fr); gap: 27px; padding-block: 24.75px; }

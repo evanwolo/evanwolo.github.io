@@ -2,7 +2,6 @@
 .hero-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: var(--section-heading-gap); }
 .hero-toolbar .index-heading { margin: 0; }
 .hero-controls { display: flex; align-items: center; gap: 9px; }
-.hero-position { margin-right: 9px; color: var(--ink-secondary); font-size: var(--type-label); font-weight: var(--weight-label); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hero-controls button {
   display: grid;
   place-items: center;
@@ -60,7 +59,6 @@
 }
 .hero-trigger:hover { background: rgb(0 0 0 / 4%); }
 .hero-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
-.hero-number { font-size: var(--type-small); font-weight: var(--weight-label); font-variant-numeric: tabular-nums; }
 .hero-category { display: none; margin-left: auto; font-size: var(--type-label); font-weight: var(--weight-label); }
 .hero-panel-label {
   position: absolute;
@@ -108,7 +106,6 @@
 @media (max-width: 675px) {
   .hero-toolbar { gap: 9px; }
   .hero-controls { gap: 6.75px; }
-  .hero-position { margin-right: 0; }
   .hero-panel { height: 560px; }
   .hero-trigger { padding: 18px; gap: 9px; }
   .hero-panel-content { top: 70px; padding: 0 22.5px 27px; }

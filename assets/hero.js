@@ -5,7 +5,6 @@ function renderProjectHero(projects) {
   if (!hero || !projects.length) return;
 
   const track = hero.querySelector('.hero-track');
-  const position = hero.querySelector('.hero-position');
   const announcement = hero.querySelector('.hero-announcement');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeIndex = 0;
@@ -20,7 +19,6 @@ function renderProjectHero(projects) {
       'aria-expanded': 'false',
       'aria-controls': `hero-content-${project.id}`,
     }, [
-      el('span', { className: 'hero-number', textContent: String(index + 1).padStart(2, '0'), 'aria-hidden': 'true' }),
       el('span', { className: 'hero-category', textContent: project.tags?.[0] || 'Selected project', 'aria-hidden': 'true' }),
       el('span', { className: 'hero-panel-label', textContent: title, 'aria-hidden': 'true' }),
     ]);
@@ -96,7 +94,6 @@ function renderProjectHero(projects) {
       content.inert = !active;
       content.setAttribute('aria-hidden', String(!active));
     });
-    position.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(panels.length).padStart(2, '0')}`;
     if (announce) announcement.textContent = `Project ${activeIndex + 1} of ${panels.length}: ${projects[activeIndex].displayName || projects[activeIndex].name}`;
     if (moveFocus) panels[activeIndex].querySelector('.hero-trigger').focus({ preventScroll: true });
     centerActivePanel();
