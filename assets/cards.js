@@ -48,7 +48,7 @@ function buildProjectCard(project, index) {
   const overviewItems = project.overview || [];
 
   const heading = el('span', { className: 'project-heading' }, [
-    el('span', { className: 'project-title', textContent: name }),
+    el('span', { className: 'project-title', textContent: project.displayName || name }),
     el(
       'span',
       { className: 'technologies' },
@@ -196,25 +196,17 @@ function renderPosts(posts) {
   const section = document.getElementById('blog-section');
   if (!section) return;
 
+  section.hidden = posts.length === 0;
+  if (section.hidden) {
+    section.replaceChildren();
+    return;
+  }
+
   const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
   const heading = el('h2', { id: 'blog-heading', className: 'index-heading' }, [
     document.createTextNode('Blog '),
     el('span', { textContent: `Latest updates / ${String(sorted.length).padStart(2, '0')}` }),
   ]);
-
-  if (!sorted.length) {
-    section.replaceChildren(
-      heading,
-      el('div', { className: 'feed-empty' }, [
-        el('span', { className: 'feed-marker', 'aria-hidden': 'true' }),
-        el('p', {}, [
-          document.createTextNode('No entries yet.'),
-          el('span', { textContent: 'Project notes and updates will appear here.' }),
-        ]),
-      ])
-    );
-    return;
-  }
 
   const entries = sorted.map((post) =>
     el(
@@ -252,9 +244,12 @@ function renderPosts(posts) {
 
 function alignCardRows() {
   const cards = [...document.querySelectorAll('.flip-card')];
-  const fitViewport = window.matchMedia('(min-width: 956.25px)').matches;
-  cards.forEach((card) => card.style.removeProperty('--front-height'));
-  if (fitViewport) return;
+  const alignedSelectors = ['.project-title', '.technologies'];
+  cards.forEach((card) => {
+    alignedSelectors.forEach((selector) => {
+      card.querySelector(`.flip-front ${selector}`).style.removeProperty('min-height');
+    });
+  });
 
   const rows = new Map();
   cards.forEach((card) => {
@@ -264,18 +259,12 @@ function alignCardRows() {
   });
 
   rows.forEach((row) => {
-    const height = Math.max(
-      ...row.map((card) => {
-        const front = card.querySelector('.flip-front');
-        const style = getComputedStyle(front);
-        return (
-          card.querySelector('.project-heading').scrollHeight +
-          parseFloat(style.paddingTop) +
-          parseFloat(style.paddingBottom)
-        );
-      })
-    );
-    row.forEach((card) => card.style.setProperty('--front-height', `${Math.ceil(height)}px`));
+    if (row.length < 2) return;
+    alignedSelectors.forEach((selector) => {
+      const elements = row.map((card) => card.querySelector(`.flip-front ${selector}`));
+      const height = Math.max(...elements.map((element) => element.getBoundingClientRect().height));
+      elements.forEach((element) => { element.style.minHeight = `${height}px`; });
+    });
   });
 }
 
@@ -289,7 +278,12 @@ async function init() {
   const projectsList = document.querySelector('.projects-list');
   if (!projectsList) return;
 
-  new ResizeObserver(scheduleCardAlignment).observe(projectsList);
+  let previousWidth;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === previousWidth) return;
+    previousWidth = entry.contentRect.width;
+    scheduleCardAlignment();
+  }).observe(projectsList);
   window.addEventListener('resize', scheduleCardAlignment);
   window.visualViewport?.addEventListener('resize', scheduleCardAlignment);
 
@@ -302,6 +296,7 @@ async function init() {
     if (!projectsRes.ok) throw new Error(`Failed to load projects.json (${projectsRes.status})`);
     const projects = await projectsRes.json();
     projectsList.replaceChildren(...projects.map((project, i) => buildProjectCard(project, i)));
+    document.getElementById('project-count').textContent = `Selected work / ${String(projects.length).padStart(2, '0')}`;
 
     if (postsRes.ok) {
       const posts = await postsRes.json();

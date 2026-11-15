@@ -2,6 +2,7 @@
   {
     "id": "ecthr-vote-reconstruction",
     "name": "Reconstructing Judicial Votes in the European Court of Human Rights",
+    "displayName": "Judicial Vote Reconstruction",
     "context": "Data Science Capstone (ISTE 470) | Rochester Institute of Technology",
     "repository": null,
     "description": "A machine learning pipeline for reconstructing missing judicial votes in European Court of Human Rights decisions. The system combines voting histories, panel composition, procedural information, and decision text to predict individual votes while preserving each panel's recorded outcome.",
@@ -29,11 +30,7 @@
       "Machine Learning",
       "Legal Analytics",
       "NLP",
-      "Vote Reconstruction",
-      "Empirical Bayes",
-      "TF-IDF",
-      "Gradient Boosting",
-      "Ensemble Modeling"
+      "Vote Reconstruction"
     ],
     "technicalDetails": [
       "Developed a panel-aware prediction system that reconstructs individual votes from shared outcomes and dissent records, maintaining consistency across 126 training panels and 51 test panels.",
@@ -50,6 +47,7 @@
     "id": "parish-scraper",
     "repository": "https://github.com/evanwolo/parish-scraper",
     "name": "Orthodox Parish Data Warehouse and Map",
+    "displayName": "Orthodox Parish Data Warehouse",
     "description": "An automated data platform that collects and consolidates Eastern Orthodox parish records from 20 directories across North America and Europe. It combines ETL pipelines, spatial databases, and an interactive map to make fragmented church directory data searchable and geographically consistent.",
     "technologies": [
       {
@@ -86,10 +84,6 @@
       "Data Engineering",
       "Spatial Analytics",
       "ETL",
-      "Web Scraping",
-      "Geocoding",
-      "Deduplication",
-      "Spatial SQL",
       "Web Mapping"
     ],
     "technicalDetails": [
@@ -126,12 +120,8 @@
     "tags": [
       "Fantasy Baseball",
       "Projections",
-      "Dashboard",
-      "Sports Analytics",
       "Roster Analysis",
-      "Data Integration",
-      "Team Rankings",
-      "Scheduled Refreshes"
+      "Team Rankings"
     ],
     "technicalDetails": [
       "Integrated Fantrax league rosters with FanGraphs player statistics and projections, combining data from separate sources into a consistent dashboard.",
