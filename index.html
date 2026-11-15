@@ -5,24 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Data science and engineering projects by Evan Wologodzew, including judicial vote reconstruction, Orthodox parish mapping, and fantasy baseball analytics.">
     <title>Evan Wologodzew | Data Science &amp; Engineering</title>
-    <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/hero.css">
+    <link rel="stylesheet" href="assets/live-feed.css">
   </head>
-  <body>
+  <body id="top">
     <main>
       <header class="site-header">
         <div class="header-profile">
-          <h1>Evan Wologodzew</h1>
-          <section class="profile-flags" aria-label="Flags">
-            <ul class="flag-list">
-              <li><img class="flag-us" src="assets/flags/american_pixel_profile.svg" width="190" height="100" alt="United States flag" title="United States"></li>
-              <li><img src="assets/flags/connecticut_exact_pixel.svg" width="33" height="26" alt="Connecticut flag" title="Connecticut"></li>
-              <li><img src="assets/flags/athos_pixel_flag.svg" width="150" height="100" alt="Mount Athos flag" title="Mount Athos"></li>
-              <li><img src="assets/flags/gemini-svg(1).svg" width="72" height="48" alt="RIT flag" title="Rochester Institute of Technology (RIT)"></li>
-              <li><img src="assets/flags/appeal_to_heaven_pixel_flag.svg" width="192" height="128" alt="An Appeal to Heaven flag" title="An Appeal to Heaven"></li>
-            </ul>
-          </section>
-          <p class="intro">I build predictive models, data pipelines, and analytical tools for judicial vote analysis, parish mapping, and fantasy baseball.</p>
+          <div class="profile-identity">
+            <h1>Evan Wologodzew</h1>
+            <section class="profile-flags" aria-label="Flags">
+              <ul class="flag-list">
+                <li><img class="flag-us" src="assets/flags/american_pixel_profile.svg" width="190" height="100" alt="United States flag" title="United States"></li>
+                <li><img src="assets/flags/connecticut_exact_pixel.svg" width="33" height="26" alt="Connecticut flag" title="Connecticut"></li>
+                <li><img src="assets/flags/athos_pixel_flag.svg" width="150" height="100" alt="Mount Athos flag" title="Mount Athos"></li>
+                <li><img src="assets/flags/christ_flag.svg" width="160" height="90" alt="Christ flag" title="Christ"></li>
+                <li><img src="assets/flags/rit_flag.svg" width="72" height="48" alt="RIT flag" title="Rochester Institute of Technology (RIT)"></li>
+                <li><img src="assets/flags/appeal_to_heaven_pixel_flag.svg" width="192" height="128" alt="An Appeal to Heaven flag" title="An Appeal to Heaven"></li>
+              </ul>
+            </section>
+          </div>
+          <p class="intro">Engineering software at RIT, managing research computing, systems administration, and data infrastructure. Independently mapping global geopolitics through cartography and archival data analysis focusing on Eastern European statecraft, political epistemology, and Orthodox liturgics.</p>
         </div>
         <div class="header-contact">
           <nav class="social-links" aria-label="Contact links">
@@ -37,10 +42,57 @@
             </a>
           </nav>
         </div>
+        <nav class="site-nav" aria-label="Page sections">
+          <a href="#projects-section">Projects</a>
+          <a href="#experience-section">Experience</a>
+          <a href="#education-section">Degrees &amp; Certificates</a>
+        </nav>
       </header>
 
+      <div class="spotlight-row">
+        <section id="project-hero" class="project-hero" aria-labelledby="hero-heading" aria-roledescription="carousel" hidden>
+          <div class="hero-toolbar">
+            <h2 id="hero-heading" class="index-heading">Project spotlight</h2>
+            <div class="hero-controls">
+              <span class="hero-position" aria-hidden="true"></span>
+              <button class="hero-previous" type="button" aria-label="Previous project" aria-controls="hero-track">&#8592;</button>
+              <button class="hero-next" type="button" aria-label="Next project" aria-controls="hero-track">&#8594;</button>
+            </div>
+          </div>
+          <div id="hero-track" class="hero-track"></div>
+          <p class="hero-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
+        <aside id="live-feed" class="live-feed" aria-labelledby="live-feed-heading">
+          <div class="live-feed-toolbar">
+            <h2 id="live-feed-heading" class="index-heading">Live feed</h2>
+            <span class="live-feed-status" role="status">Loading</span>
+          </div>
+          <div class="live-feed-panel">
+            <div class="live-feed-filters" role="group" aria-label="Filter updates">
+              <button type="button" data-feed="all" aria-pressed="true" aria-controls="live-feed-content">All</button>
+              <button type="button" data-feed="github" aria-pressed="false" aria-controls="live-feed-content">GitHub</button>
+              <button type="button" data-feed="posts" aria-pressed="false" aria-controls="live-feed-content">Posts</button>
+              <button type="button" data-feed="news" aria-pressed="false" aria-controls="live-feed-content">News</button>
+            </div>
+            <div id="live-feed-content" class="live-feed-content" tabindex="0" role="region" aria-label="Recent updates" aria-busy="true">
+              <p class="live-feed-empty">Loading recent updates&hellip;</p>
+              <noscript>Enable JavaScript to load the live feed.</noscript>
+            </div>
+            <footer class="live-feed-footer">
+              <p class="live-feed-note">Public activity, personal posts, and tech headlines.</p>
+              <nav class="live-feed-links" aria-label="Feed sources">
+                <a href="https://github.com/evanwolo?tab=activity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span><span class="feed-sr-only"> (opens in a new tab)</span></a>
+                <a href="#blog-section" class="live-feed-posts-link" hidden>Posts</a>
+                <a href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer">Hacker News <span aria-hidden="true">&#8599;</span><span class="feed-sr-only"> (opens in a new tab)</span></a>
+              </nav>
+            </footer>
+          </div>
+        </aside>
+      </div>
+
       <section id="projects-section" aria-labelledby="projects-heading">
-        <h2 id="projects-heading" class="index-heading">Projects <span id="project-count">Selected work</span></h2>
+        <h2 id="projects-heading" class="index-heading">Selected Work <span id="project-count">Projects</span></h2>
         <div class="projects-list">
           <noscript>
             <p class="project-context">Browse my projects on <a href="https://github.com/evanwolo">GitHub</a>.</p>
@@ -48,8 +100,68 @@
         </div>
       </section>
 
+      <div class="career-columns">
+        <section id="experience-section" aria-labelledby="experience-heading">
+          <h2 id="experience-heading" class="index-heading">Professional Experience <span id="experience-count"></span></h2>
+          <div class="experience-list">
+            <noscript><p class="project-context">Enable JavaScript to view experience.</p></noscript>
+          </div>
+        </section>
+
+        <section id="education-section" aria-labelledby="education-heading">
+          <h2 id="education-heading" class="index-heading">Degrees &amp; Certificates <span>02 credentials</span></h2>
+          <div class="education-list">
+            <article class="education-entry" aria-labelledby="education-rit-title" aria-describedby="education-rit-institution">
+              <div class="education-institution">
+                <img id="education-rit-institution" class="education-logo education-logo-rit" src="assets/icons/RIT_rgb_vert_k.png" width="276" height="323" alt="Rochester Institute of Technology">
+              </div>
+              <div class="education-details">
+                <header class="education-degree-heading">
+                  <p class="education-qualification">Bachelor of Science</p>
+                  <h3 id="education-rit-title" class="education-degree">Web &amp; Mobile Computing</h3>
+                </header>
+                <dl class="education-fields">
+                  <div><dt>Concentration</dt><dd>Data Engineering</dd></div>
+                  <div><dt>Minor</dt><dd>Economics</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="education-entry education-certificate" aria-labelledby="education-synodal-title" aria-describedby="education-synodal-institution">
+              <div class="education-institution">
+                <img id="education-synodal-institution" class="education-logo education-logo-sslm" src="assets/sslm.png" width="500" height="168" alt="Synodal School of Liturgical Music">
+              </div>
+              <div class="education-details">
+                <header class="education-degree-heading">
+                  <p class="education-qualification">Certificate</p>
+                  <h3 id="education-synodal-title" class="education-degree">Conductor&ndash;<wbr>Precentor</h3>
+                </header>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
       <section id="blog-section" aria-labelledby="blog-heading" hidden></section>
     </main>
+    <footer class="site-footer" aria-label="Site footer">
+      <div class="footer-identity">
+        <p class="footer-label">Engineering / Data / Research</p>
+        <p class="footer-name">Evan<br>Wologodzew</p>
+      </div>
+      <nav class="footer-contact" aria-label="Footer contact links">
+        <p class="footer-label">Contact</p>
+        <a href="mailto:emweee@rit.edu">Email <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/evanwolo">GitHub <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://linkedin.com/in/evanwolo">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Evan Wologodzew</p>
+        <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+      </div>
+    </footer>
+    <script src="assets/header.js" defer></script>
+    <script src="assets/hero.js" defer></script>
     <script src="assets/cards.js" defer></script>
+    <script src="assets/live-feed.js" defer></script>
   </body>
 </html>

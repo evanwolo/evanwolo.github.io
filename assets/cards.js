@@ -1,4 +1,21 @@
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const TECHNOLOGY_URLS = {
+  'Apache Airflow': 'https://airflow.apache.org/',
+  Python: 'https://www.python.org/',
+  'MySQL 8.0': 'https://www.mysql.com/',
+  MySQL: 'https://www.mysql.com/',
+  'Node.js': 'https://nodejs.org/',
+  Express: 'https://expressjs.com/',
+  Vite: 'https://vite.dev/',
+  Java: 'https://dev.java/',
+  'Spring Boot': 'https://spring.io/projects/spring-boot',
+  WebAssembly: 'https://webassembly.org/',
+  'scikit-learn': 'https://scikit-learn.org/',
+  pandas: 'https://pandas.pydata.org/',
+  NumPy: 'https://numpy.org/',
+  JavaScript: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+  'GitHub Actions': 'https://github.com/features/actions',
+};
 const GITHUB_PATH = 'M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z';
 
 function el(tag, props = {}, children = []) {
@@ -47,20 +64,38 @@ function buildProjectCard(project, index) {
   const technicalItems = project.technicalDetails || project.highlights || [];
   const overviewItems = project.overview || [];
 
+  const openButton = el('button', {
+    type: 'button',
+    className: 'project-title flip-open',
+    textContent: project.displayName || name,
+    'aria-label': `Read about ${name}`,
+    'aria-expanded': 'false',
+    'aria-controls': `${id}-details`,
+  });
   const heading = el('span', { className: 'project-heading' }, [
-    el('span', { className: 'project-title', textContent: project.displayName || name }),
+    openButton,
     el(
       'span',
       { className: 'technologies' },
-      technologies.map((tech) =>
-        el('img', {
+      technologies.map((tech) => {
+        const icon = el('img', {
           width: '20',
           height: '20',
           src: tech.icon,
           alt: tech.name,
           title: tech.name,
-        })
-      )
+        });
+        const href = TECHNOLOGY_URLS[tech.name];
+        if (!href) return icon;
+        const link = el('a', {
+          href,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          'aria-label': `${tech.name} official website (opens in a new tab)`,
+        }, [icon]);
+        link.addEventListener('click', (event) => event.stopPropagation());
+        return link;
+      })
     ),
     el('span', { className: 'project-summary', textContent: summaryText }),
     el(
@@ -71,18 +106,13 @@ function buildProjectCard(project, index) {
   ]);
 
   const front = el(
-    'button',
+    'div',
     {
-      type: 'button',
       className: 'flip-front',
-      'aria-label': `Read about ${name}`,
-      'aria-expanded': 'false',
-      'aria-controls': `${id}-details`,
     },
     [
       el('span', { className: 'number', textContent: String(index + 1).padStart(2, '0') }),
       heading,
-      el('span', { className: 'indicator', 'aria-hidden': 'true', textContent: '+' }),
     ]
   );
 
@@ -172,12 +202,12 @@ function buildProjectCard(project, index) {
   function flip(showBack) {
     if (showBack) body.scrollTop = 0;
     card.classList.toggle('is-flipped', showBack);
-    front.setAttribute('aria-expanded', String(showBack));
+    openButton.setAttribute('aria-expanded', String(showBack));
     front.inert = showBack;
     back.inert = !showBack;
     front.setAttribute('aria-hidden', String(showBack));
     back.setAttribute('aria-hidden', String(!showBack));
-    (showBack ? close : front).focus({ preventScroll: true });
+    (showBack ? close : openButton).focus({ preventScroll: true });
   }
 
   front.addEventListener('click', () => flip(true));
@@ -242,9 +272,84 @@ function renderPosts(posts) {
   section.replaceChildren(heading, el('div', { className: 'news-feed' }, entries));
 }
 
+function renderExperience(experience) {
+  const section = document.getElementById('experience-section');
+  if (!section) return;
+  const list = section.querySelector('.experience-list');
+  // Keep every role in the same layout, newest first.
+  const sorted = [...experience].sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
+  const entries = sorted.map((entry) => {
+    const titleId = `experience-${entry.id}-title`;
+    const period = entry.startDate && entry.endDate
+      ? el('p', { className: 'experience-period' }, [
+        el('time', { datetime: entry.startDate, textContent: formatMonthYear(entry.startDate) }),
+        document.createTextNode(' \u2014 '),
+        el('time', { datetime: entry.endDate, textContent: formatMonthYear(entry.endDate) }),
+      ])
+      : null;
+    const heading = el('header', { className: 'experience-heading' }, [
+      el('p', { className: 'experience-organization', textContent: entry.organization }),
+      el('h3', { id: titleId, textContent: entry.title }),
+      period,
+      entry.context ? el('p', { className: 'experience-scope', textContent: entry.context }) : null,
+    ]);
+    const metrics = entry.metrics || [];
+    return el('article', { className: 'experience-entry', 'aria-labelledby': titleId }, [
+      heading,
+      el('div', { className: 'experience-content' }, [
+        metrics.length ? el('dl', { className: 'experience-metrics' }, metrics.map((item) =>
+          el('div', {}, [
+            el('dt', { textContent: item.label }),
+            el('dd', { textContent: item.value }),
+          ])
+        )) : null,
+        (entry.highlights || []).length ? el('ul', { className: 'experience-highlights' },
+          entry.highlights.map((text) => el('li', { textContent: text }))
+        ) : null,
+      ]),
+    ]);
+  });
+  list.replaceChildren(...entries);
+  document.getElementById('experience-count').textContent = `${String(entries.length).padStart(2, '0')} ${entries.length === 1 ? 'position' : 'positions'}`;
+  section.hidden = entries.length === 0;
+}
+
+function formatMonthYear(isoMonth) {
+  const [year, month] = isoMonth.split('-');
+  return `${MONTHS[Number(month) - 1]} ${year}`;
+}
+
+async function loadExperience() {
+  const section = document.getElementById('experience-section');
+  if (!section) return;
+  try {
+    const response = await fetch('experience.json');
+    if (!response.ok) throw new Error(`Failed to load experience.json (${response.status})`);
+    renderExperience(await response.json());
+  } catch (error) {
+    console.error(error);
+    section.hidden = false;
+    section.querySelector('.experience-list').replaceChildren(
+      el('p', { className: 'project-context', textContent: 'Unable to load experience. Please try again later.' })
+    );
+  }
+}
+
+function updateProjectRows() {
+  const list = document.querySelector('.projects-list');
+  const cards = [...list.querySelectorAll('.flip-card')];
+  const minimum = parseInt(getComputedStyle(list).getPropertyValue('--project-min-columns'), 10) || 1;
+  let columns = Math.max(1, Math.min(minimum, cards.length));
+  // Widen each row until every project fits in a complete rectangle.
+  while (cards.length % columns !== 0) columns += 1;
+  list.style.setProperty('--project-columns', String(columns));
+  document.getElementById('project-count').textContent = `${String(cards.length).padStart(2, '0')} ${cards.length === 1 ? 'project' : 'projects'}`;
+}
+
 function alignCardRows() {
+  updateProjectRows();
   const cards = [...document.querySelectorAll('.flip-card')];
-  const alignedSelectors = ['.project-title', '.technologies'];
+  const alignedSelectors = ['.technologies'];
   cards.forEach((card) => {
     alignedSelectors.forEach((selector) => {
       card.querySelector(`.flip-front ${selector}`).style.removeProperty('min-height');
@@ -262,7 +367,7 @@ function alignCardRows() {
     if (row.length < 2) return;
     alignedSelectors.forEach((selector) => {
       const elements = row.map((card) => card.querySelector(`.flip-front ${selector}`));
-      const height = Math.max(...elements.map((element) => element.getBoundingClientRect().height));
+      const height = Math.max(...elements.map((element) => element.offsetHeight));
       elements.forEach((element) => { element.style.minHeight = `${height}px`; });
     });
   });
@@ -296,7 +401,8 @@ async function init() {
     if (!projectsRes.ok) throw new Error(`Failed to load projects.json (${projectsRes.status})`);
     const projects = await projectsRes.json();
     projectsList.replaceChildren(...projects.map((project, i) => buildProjectCard(project, i)));
-    document.getElementById('project-count').textContent = `Selected work / ${String(projects.length).padStart(2, '0')}`;
+    renderProjectHero(projects);
+    updateProjectRows();
 
     if (postsRes.ok) {
       const posts = await postsRes.json();
@@ -319,4 +425,5 @@ async function init() {
   }
 }
 
+loadExperience();
 init();

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "rit-research-systems",
+    "title": "Research Systems Administrator",
+    "organization": "Rochester Institute of Technology",
+    "context": "Rochester, NY",
+    "startDate": "2025-05",
+    "endDate": "2026-05",
+    "metrics": [
+      { "id": "fleet", "value": "200", "label": "Linux systems" },
+      { "id": "access", "value": "48", "label": "FastX nodes" },
+      { "id": "audience", "value": "300", "label": "Concurrent users" }
+    ],
+    "highlights": [
+      "Automated patching and configuration with Ansible; monitored infrastructure health and availability with Zabbix.",
+      "Supported FastX remote access and SAML / Shibboleth authentication; resolved operating system, networking, storage, and user-access issues.",
+      "Maintained systemd services, DNS, TLS reverse proxies, NFS, containers, and CUDA / PyTorch research environments."
+    ]
+  },
+  {
+    "id": "robotics-beyond-stem-mentor",
+    "title": "Lead STEM Mentor",
+    "organization": "Robotics & Beyond",
+    "context": "New Milford, Connecticut",
+    "startDate": "2018-06",
+    "endDate": "2023-08",
+    "metrics": [
+      { "id": "students", "value": "40", "label": "Students annually" }
+    ],
+    "highlights": [
+      "Taught Java and Python programming, from object-oriented fundamentals to data structures.",
+      "Mentored students through multi-year robotics projects and applied software development."
+    ]
+  }
+]
+
