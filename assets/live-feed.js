@@ -78,18 +78,24 @@ function postFeedItems(posts) {
   }).sort((a, b) => b.timestamp - a.timestamp).slice(0, 8);
 }
 
-function newsFeedItems(stories) {
-  return stories.flatMap((story) => {
-    if (!story || story.dead || story.deleted || story.type !== 'story'
-      || !Number.isSafeInteger(story.id) || !Number.isFinite(story.time) || !story.title) return [];
-    const fallback = `https://news.ycombinator.com/item?id=${story.id}`;
-    const url = feedSafeUrl(story.url, fallback);
-    return [{ id: `news-${story.id}`, source: 'news', timestamp: story.time * 1000,
-      title: feedPlainText(story.title), detail: new URL(url).hostname.replace(/^www\./, ''), url }];
+function cveFeedItems(xml) {
+  const document = new DOMParser().parseFromString(xml, 'application/xml');
+  if (document.querySelector('parsererror') || !document.querySelector('rss > channel')) throw new Error('Invalid CVE RSS feed');
+  return [...document.querySelectorAll('rss > channel > item')].flatMap((item) => {
+    const title = feedPlainText(item.querySelector('title')?.textContent);
+    const cve = title.match(/\bCVE-\d{4}-\d{4,}\b/i)?.[0].toUpperCase();
+    const timestamp = Date.parse(item.querySelector('pubDate')?.textContent);
+    if (!cve || !Number.isFinite(timestamp)) return [];
+    const fallback = `https://cvefeed.io/vuln/detail/${cve}`;
+    const url = feedSafeUrl(item.querySelector('link')?.textContent?.trim(), fallback);
+    const description = feedPlainText(item.querySelector('description')?.textContent);
+    const detail = description.match(/Description\s*:\s*([\s\S]*?)(?=\s*Severity\s*:|$)/i)?.[1].trim() || description;
+    return [{ id: `cve-${cve}`, source: 'cves', timestamp, title, detail,
+      url: new URL(url).origin === 'https://cvefeed.io' ? url : fallback }];
   }).sort((a, b) => b.timestamp - a.timestamp).slice(0, 8);
 }
 
-async function feedRequest(url, headers = {}) {
+async function feedRequest(url, headers = {}, format = 'json') {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
   try {
@@ -103,7 +109,7 @@ async function feedRequest(url, headers = {}) {
         response.headers.get('x-ratelimit-remaining') === '0' ? reset : 0);
       throw error;
     }
-    return { data: await response.json(), poll: Number(response.headers.get('x-poll-interval')) * 1000 };
+    return { data: format === 'text' ? await response.text() : await response.json(), poll: Number(response.headers.get('x-poll-interval')) * 1000 };
   } finally {
     clearTimeout(timeout);
   }
@@ -127,14 +133,11 @@ function initLiveFeed() {
       const result = await feedRequest('posts.json');
       return { items: postFeedItems(result.data), posts: result.data };
     } },
-    news: { label: 'Hacker News', empty: 'No headlines available.', load: async () => {
-      const { data: ids } = await feedRequest('https://hacker-news.firebaseio.com/v0/newstories.json');
-      if (!Array.isArray(ids)) throw new Error('Invalid news feed');
-      const results = await Promise.allSettled(ids.filter(Number.isSafeInteger).slice(0, 8).map(async (id) =>
-        (await feedRequest(`https://hacker-news.firebaseio.com/v0/item/${id}.json`)).data
-      ));
-      if (results.length && results.every((result) => result.status === 'rejected')) throw new Error('Headlines unavailable');
-      return { items: newsFeedItems(results.filter((result) => result.status === 'fulfilled').map((result) => result.value)) };
+    cves: { label: 'CVEs', empty: 'No recent CVEs available.', load: async () => {
+      const result = await feedRequest('https://cvefeed.io/rssfeed/latest.xml', {
+        Accept: 'application/rss+xml, application/xml;q=0.9, text/xml;q=0.8',
+      }, 'text');
+      return { items: cveFeedItems(result.data), poll: 900000 };
     } },
   };
   for (const source of Object.values(sources)) Object.assign(source, { items: [], loaded: false, loading: false, error: false, nextAt: 0 });
@@ -154,7 +157,7 @@ function initLiveFeed() {
     content.setAttribute('aria-busy', String(loading));
     note.textContent = failed.length
       ? `${failed.map((source) => source.label).join(' / ')} temporarily unavailable.${failed.some((source) => source.items.length) ? ' Showing last loaded items.' : ''}`
-      : 'Public activity, personal posts, and tech headlines. Refreshes automatically.';
+      : 'Public activity, personal posts, and CVE disclosures. Refreshes automatically.';
     feed.querySelector('.live-feed-posts-link').hidden = sources.posts.items.length === 0;
     const nextSignature = JSON.stringify([selected, items, loading, failed.map((source) => source.label)]);
     if (signature === nextSignature) return;

@@ -18,12 +18,12 @@
 .live-feed-filters button:hover { color: var(--ink); }
 .live-feed-content { overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; padding: 0 18px; }
 .live-feed-list { margin: 0; padding: 0; list-style: none; }
-.live-feed-item { padding: 18px 0; border-bottom: 1px solid #ccc; }
+.live-feed-item { min-width: 0; padding: 13.5px 0; border-bottom: 1px solid #ccc; }
 .live-feed-item:last-child { border-bottom: 0; }
-.live-feed-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4.5px 9px; margin-bottom: 6.75px; color: var(--ink-secondary); font-size: var(--type-label); }
+.live-feed-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4.5px 9px; margin-bottom: 6.75px; color: var(--ink-secondary); font-size: var(--type-label); }
 .live-feed-source { font-weight: var(--weight-label); }
-.live-feed-meta time { font-variant-numeric: tabular-nums; }
-.live-feed-title { display: block; font-size: var(--type-small); font-weight: var(--weight-label); line-height: 1.35; text-decoration: none; }
+.live-feed-meta time { flex-shrink: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.live-feed-title { display: block; overflow-wrap: anywhere; font-size: var(--type-small); font-weight: var(--weight-label); line-height: 1.35; text-decoration: none; }
 .live-feed-title:hover { text-decoration: underline; }
 .live-feed-detail { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 6.75px; color: var(--ink-secondary); font-size: var(--type-label); line-height: 1.45; }
 .live-feed-empty { padding-block: 22.5px; color: var(--ink-secondary); font-size: var(--type-small); }
@@ -43,41 +43,32 @@
   --fgColor-default: #1f2328;
   --fgColor-muted: #59636e;
   --fgColor-accent: #0969da;
-  --bgColor-default: #fff;
   --bgColor-muted: #f6f8fa;
   --bgColor-accent-muted: #ddf4ff;
   --borderColor-default: #d1d9e0;
-  --borderColor-emphasis: #818b98;
   --borderRadius-medium: 0.375rem;
   --base-size-4: 0.25rem;
-  --base-size-8: 0.5rem;
-  --base-size-12: 0.75rem;
-  --base-size-16: 1rem;
-  --text-body-size-medium: 0.875rem;
-  --text-body-size-small: 0.75rem;
-  --base-text-weight-normal: 400;
   --base-text-weight-semibold: 600;
-  --fontStack-sansSerif: "Mona Sans VF", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   --fontStack-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  gap: var(--base-size-12);
+  grid-template-columns: 20.25px minmax(0, 1fr);
+  gap: 9px;
   min-width: 0;
-  margin-block: var(--base-size-12);
-  padding: var(--base-size-16);
-  border: 1px solid var(--borderColor-default);
-  border-radius: var(--borderRadius-medium);
-  background: var(--bgColor-default);
+  margin: 0;
+  padding: 13.5px 0;
+  border: 0;
+  border-bottom: 1px solid #ccc;
+  border-radius: 0;
+  background: transparent;
   color: var(--fgColor-default);
-  font-family: var(--fontStack-sansSerif);
-  font-size: var(--text-body-size-medium);
-  font-weight: var(--base-text-weight-normal);
+  font-family: inherit;
+  font-size: var(--type-small);
+  font-weight: var(--weight-body);
   line-height: 1.5;
-  transition: background-color 150ms ease, border-color 150ms ease;
 }
-.live-feed-item-github:last-child { border-bottom: 1px solid var(--borderColor-default); }
+.live-feed-item-github:last-child { border-bottom: 0; }
 .live-feed-item-body { min-width: 0; }
-.live-feed-event-icon { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--bgColor-muted); color: var(--fgColor-muted); }
+.live-feed-event-icon { display: grid; place-items: center; width: 20.25px; height: 20.25px; margin-top: 1px; color: var(--fgColor-muted); }
 .live-feed-octicon { display: inline-block; flex: 0 0 auto; width: 1rem; height: 1rem; background: currentColor; mask: var(--feed-octicon) no-repeat center / contain; }
 .live-feed-octicon-git-commit { --feed-octicon: url("icons/octicons/git-commit-16.svg"); }
 .live-feed-octicon-git-branch { --feed-octicon: url("icons/octicons/git-branch-16.svg"); }
@@ -91,39 +82,28 @@
 .live-feed-item-github .live-feed-meta {
   align-items: center;
   justify-content: flex-start;
-  gap: var(--base-size-4) var(--base-size-8);
-  margin-bottom: var(--base-size-8);
+  gap: 4.5px 6.75px;
+  margin-bottom: 4.5px;
   color: var(--fgColor-muted);
-  font-size: var(--text-body-size-small);
+  font-size: var(--type-label);
   line-height: 1.5;
 }
 .live-feed-item-github .live-feed-source { color: var(--fgColor-default); font-weight: var(--base-text-weight-semibold); }
-.live-feed-event { padding: 0 var(--base-size-8); border: 1px solid var(--borderColor-default); border-radius: 2em; color: var(--fgColor-muted); font-weight: var(--base-text-weight-semibold); line-height: 1.5; }
+.live-feed-event { padding: 0 6.75px; border: 1px solid var(--borderColor-default); border-radius: 3px; color: var(--fgColor-muted); font-weight: var(--base-text-weight-semibold); line-height: 1.4; }
 .live-feed-item-github .live-feed-meta time { margin-left: auto; }
-.live-feed-item-github .live-feed-title { color: var(--fgColor-accent); font-size: var(--text-body-size-medium); font-weight: var(--base-text-weight-semibold); line-height: 1.5; }
-.live-feed-item-github .live-feed-detail { margin-top: var(--base-size-8); color: var(--fgColor-muted); font-size: var(--text-body-size-small); line-height: 1.625; }
-.live-feed-git-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--base-size-8); margin-top: var(--base-size-8); color: var(--fgColor-muted); font-family: var(--fontStack-monospace); font-size: var(--text-body-size-small); line-height: 1.5; }
+.live-feed-item-github .live-feed-title { color: var(--fgColor-accent); font-size: var(--type-small); font-weight: var(--weight-label); line-height: 1.35; }
+.live-feed-item-github .live-feed-detail { margin-top: 6.75px; color: var(--fgColor-muted); font-size: var(--type-label); line-height: 1.45; }
+.live-feed-git-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4.5px 6.75px; margin-top: 6.75px; color: var(--fgColor-muted); font-family: var(--fontStack-monospace); font-size: var(--type-label); line-height: 1.4; }
 .live-feed-ref { display: inline-flex; align-items: center; gap: var(--base-size-4); min-width: 0; max-width: 100%; padding: 2px var(--base-size-4); border-radius: var(--borderRadius-medium); background: var(--bgColor-accent-muted); color: var(--fgColor-accent); }
 .live-feed-ref > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .live-feed-revision { padding: 2px var(--base-size-4); border-radius: var(--borderRadius-medium); background: var(--bgColor-muted); font: inherit; color: var(--fgColor-muted); }
-.live-feed-item-github:focus-within { border-color: var(--fgColor-accent); }
 .live-feed-item-github .live-feed-title:focus-visible { border-radius: 2px; outline-color: var(--fgColor-accent); }
-@media (hover: hover) {
-  .live-feed-item-github:hover { background: var(--bgColor-muted); border-color: var(--borderColor-emphasis); }
-}
 @media (prefers-reduced-motion: no-preference) {
   .live-feed-item-github.is-new { animation: feed-git-fade-in 200ms ease-out backwards; animation-delay: var(--feed-delay, 0ms); }
 }
 @keyframes feed-git-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .live-feed-item-github { transition: none; }
-}
-@container livefeed (width < 340px) {
-  .live-feed-item-github { grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--base-size-8); padding: var(--base-size-12); }
-  .live-feed-event-icon { width: 1.5rem; height: 1.5rem; }
 }
 @media (forced-colors: active) {
   .live-feed-item-github { border-color: CanvasText; background: Canvas; color: CanvasText; }
