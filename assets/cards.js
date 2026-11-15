@@ -1,0 +1,327 @@
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const GITHUB_PATH = 'M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z';
+
+function el(tag, props = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (value == null) continue;
+    if (key === 'className') node.className = value;
+    else if (key === 'textContent') node.textContent = value;
+    else node.setAttribute(key, value);
+  }
+  for (const child of children) {
+    if (child != null) node.append(child);
+  }
+  return node;
+}
+
+function createGithubIcon() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', GITHUB_PATH);
+  svg.append(path);
+  return svg;
+}
+
+function renderTags(tags = []) {
+  return el(
+    'div',
+    { className: 'project-tags' },
+    tags.map((tag) => el('span', { className: 'project-tag', textContent: tag }))
+  );
+}
+
+function formatDate(isoDate) {
+  const [year, month, day] = isoDate.split('-');
+  return `${day} ${MONTHS[Number(month) - 1]} ${year}`;
+}
+
+function buildProjectCard(project, index) {
+  const { id, name, description } = project;
+  const summaryText = project.summary || description;
+  const technologies = project.technologies || [];
+  const tools = project.methods || technologies.map((t) => t.name).join(' / ');
+  const technicalItems = project.technicalDetails || project.highlights || [];
+  const overviewItems = project.overview || [];
+
+  const heading = el('span', { className: 'project-heading' }, [
+    el('span', { className: 'project-title', textContent: name }),
+    el(
+      'span',
+      { className: 'technologies' },
+      technologies.map((tech) =>
+        el('img', {
+          width: '20',
+          height: '20',
+          src: tech.icon,
+          alt: tech.name,
+          title: tech.name,
+        })
+      )
+    ),
+    el('span', { className: 'project-summary', textContent: summaryText }),
+    el(
+      'span',
+      { className: 'project-tags' },
+      (project.tags || []).map((tag) => el('span', { className: 'project-tag', textContent: tag }))
+    ),
+  ]);
+
+  const front = el(
+    'button',
+    {
+      type: 'button',
+      className: 'flip-front',
+      'aria-label': `Read about ${name}`,
+      'aria-expanded': 'false',
+      'aria-controls': `${id}-details`,
+    },
+    [
+      el('span', { className: 'number', textContent: String(index + 1).padStart(2, '0') }),
+      heading,
+      el('span', { className: 'indicator', 'aria-hidden': 'true', textContent: '+' }),
+    ]
+  );
+
+  const sections = [
+    ['Why I built it', project.problem],
+    ['What I built', project.contribution],
+    ['How it turned out', project.outcome],
+  ]
+    .filter(([, text]) => Boolean(text))
+    .map(([label, text]) =>
+      el('div', { className: 'case-section' }, [
+        el('h4', { textContent: label }),
+        el('p', { textContent: text }),
+      ])
+    );
+
+  const techContext = el('p', { className: 'project-context' }, [
+    el('strong', { textContent: 'Technologies & methods' }),
+    document.createElement('br'),
+    document.createTextNode(tools),
+  ]);
+
+  const detailsBox = el('details', { className: 'technical-details' }, [
+    el('summary', { textContent: 'Technical details' }),
+    el('div', {}, [
+      el('p', { textContent: description }),
+      ...overviewItems.map((paragraph) => el('p', { textContent: paragraph })),
+      el(
+        'ul',
+        {},
+        technicalItems.map((item) => el('li', { textContent: item }))
+      ),
+    ]),
+  ]);
+
+  const body = el(
+    'div',
+    {
+      className: 'project-body',
+      tabindex: '0',
+      role: 'region',
+      'aria-label': `${name} details`,
+    },
+    [
+      el('h3', { className: 'project-full-title', textContent: name }),
+      project.repository
+        ? el(
+            'a',
+            {
+              className: 'repository-link',
+              href: project.repository,
+              'aria-label': `View ${name} repository on GitHub`,
+              title: 'View repository on GitHub',
+            },
+            [createGithubIcon(), el('span', { textContent: 'View repository' })]
+          )
+        : null,
+      project.context ? el('p', { className: 'project-context', textContent: project.context }) : null,
+      ...sections,
+      project.resultsNote ? el('p', { className: 'results-note', textContent: project.resultsNote }) : null,
+      techContext,
+      detailsBox,
+    ]
+  );
+
+  const close = el('button', {
+    type: 'button',
+    className: 'flip-close',
+    textContent: '\u2190 Back to overview',
+  });
+
+  const back = el(
+    'div',
+    {
+      className: 'flip-back',
+      id: `${id}-details`,
+      'aria-hidden': 'true',
+    },
+    [close, body]
+  );
+  back.inert = true;
+
+  const card = el('article', { className: 'project flip-card', id }, [
+    el('div', { className: 'flip-inner' }, [front, back]),
+  ]);
+
+  function flip(showBack) {
+    if (showBack) body.scrollTop = 0;
+    card.classList.toggle('is-flipped', showBack);
+    front.setAttribute('aria-expanded', String(showBack));
+    front.inert = showBack;
+    back.inert = !showBack;
+    front.setAttribute('aria-hidden', String(showBack));
+    back.setAttribute('aria-hidden', String(!showBack));
+    (showBack ? close : front).focus({ preventScroll: true });
+  }
+
+  front.addEventListener('click', () => flip(true));
+  close.addEventListener('click', () => flip(false));
+  back.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      flip(false);
+    }
+  });
+
+  return card;
+}
+
+function renderPosts(posts) {
+  const section = document.getElementById('blog-section');
+  if (!section) return;
+
+  const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+  const heading = el('h2', { id: 'blog-heading', className: 'index-heading' }, [
+    document.createTextNode('Blog '),
+    el('span', { textContent: `Latest updates / ${String(sorted.length).padStart(2, '0')}` }),
+  ]);
+
+  if (!sorted.length) {
+    section.replaceChildren(
+      heading,
+      el('div', { className: 'feed-empty' }, [
+        el('span', { className: 'feed-marker', 'aria-hidden': 'true' }),
+        el('p', {}, [
+          document.createTextNode('No entries yet.'),
+          el('span', { textContent: 'Project notes and updates will appear here.' }),
+        ]),
+      ])
+    );
+    return;
+  }
+
+  const entries = sorted.map((post) =>
+    el(
+      'article',
+      {
+        className: 'feed-entry',
+        id: `post-${post.id}`,
+        'aria-labelledby': `post-title-${post.id}`,
+      },
+      [
+        el('time', {
+          className: 'feed-date',
+          datetime: post.date,
+          textContent: formatDate(post.date),
+        }),
+        el('div', { className: 'feed-content' }, [
+          renderTags(post.tags),
+          el('h3', { id: `post-title-${post.id}`, textContent: post.title }),
+          post.summary ? el('p', { className: 'feed-summary', textContent: post.summary }) : null,
+          el('details', { className: 'feed-details' }, [
+            el('summary', { textContent: 'Read entry' }),
+            el(
+              'div',
+              { className: 'post-body' },
+              (post.paragraphs || []).map((text) => el('p', { textContent: text }))
+            ),
+          ]),
+        ]),
+      ]
+    )
+  );
+
+  section.replaceChildren(heading, el('div', { className: 'news-feed' }, entries));
+}
+
+function alignCardRows() {
+  const cards = [...document.querySelectorAll('.flip-card')];
+  const fitViewport = window.matchMedia('(min-width: 956.25px)').matches;
+  cards.forEach((card) => card.style.removeProperty('--front-height'));
+  if (fitViewport) return;
+
+  const rows = new Map();
+  cards.forEach((card) => {
+    const top = Math.round(card.offsetTop);
+    if (!rows.has(top)) rows.set(top, []);
+    rows.get(top).push(card);
+  });
+
+  rows.forEach((row) => {
+    const height = Math.max(
+      ...row.map((card) => {
+        const front = card.querySelector('.flip-front');
+        const style = getComputedStyle(front);
+        return (
+          card.querySelector('.project-heading').scrollHeight +
+          parseFloat(style.paddingTop) +
+          parseFloat(style.paddingBottom)
+        );
+      })
+    );
+    row.forEach((card) => card.style.setProperty('--front-height', `${Math.ceil(height)}px`));
+  });
+}
+
+let alignmentFrame;
+function scheduleCardAlignment() {
+  cancelAnimationFrame(alignmentFrame);
+  alignmentFrame = requestAnimationFrame(alignCardRows);
+}
+
+async function init() {
+  const projectsList = document.querySelector('.projects-list');
+  if (!projectsList) return;
+
+  new ResizeObserver(scheduleCardAlignment).observe(projectsList);
+  window.addEventListener('resize', scheduleCardAlignment);
+  window.visualViewport?.addEventListener('resize', scheduleCardAlignment);
+
+  try {
+    const [projectsRes, postsRes] = await Promise.all([
+      fetch('projects.json'),
+      fetch('posts.json'),
+    ]);
+
+    if (!projectsRes.ok) throw new Error(`Failed to load projects.json (${projectsRes.status})`);
+    const projects = await projectsRes.json();
+    projectsList.replaceChildren(...projects.map((project, i) => buildProjectCard(project, i)));
+
+    if (postsRes.ok) {
+      const posts = await postsRes.json();
+      renderPosts(posts);
+    }
+
+    await document.fonts.ready;
+    scheduleCardAlignment();
+  } catch (error) {
+    console.error(error);
+    projectsList.replaceChildren(
+      el('p', { className: 'project-context' }, [
+        document.createTextNode('Unable to load projects. If previewing locally, serve the folder over HTTP (for example, '),
+        el('code', { textContent: 'python -m http.server' }),
+        document.createTextNode(') rather than opening via '),
+        el('code', { textContent: 'file://' }),
+        document.createTextNode('.'),
+      ])
+    );
+  }
+}
+
+init();

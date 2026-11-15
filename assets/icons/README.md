@@ -1,7 +1,7 @@
 # Technology icons
 
 SVG logos from Simple Icons v16.37.0 (https://github.com/simple-icons/simple-icons).
-Downloaded unchanged from the version-pinned npm release via jsDelivr.
+Downloaded from the version-pinned npm release via jsDelivr. Technology icons used on the site have brand-color fills added; CSS keeps them monochrome until hovered.
 Simple Icons is CC0-1.0; individual brands retain their trademarks.
 See https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md.
 

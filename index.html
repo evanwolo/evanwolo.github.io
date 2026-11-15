@@ -3,319 +3,57 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Evan Wologodzew builds machine learning pipelines, spatial data platforms, and analytical applications. Explore selected projects and source code.">
+    <meta name="description" content="Data science and engineering projects by Evan Wologodzew, including judicial vote reconstruction, Orthodox parish mapping, and fantasy baseball analytics.">
     <title>Evan Wologodzew | Data Science &amp; Engineering</title>
-    <style>
-      :root {
-        color-scheme: light;
-        font-family: system-ui, sans-serif;
-        color: #222;
-        background: #fff;
-      }
-
-      * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
-
-      body {
-        max-width: 980px;
-        margin: 0 auto;
-        padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 32px);
-        font-size: 16px;
-        line-height: 1.6;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(24px, 5vw, 28px);
-        font-weight: 600;
-        letter-spacing: -0.5px;
-      }
-
-      h2 {
-        margin: 0 0 12px;
-        font-size: 16px;
-        font-weight: 600;
-      }
-
-      main > section { margin-top: 28px; }
-
-      p { margin: 0; }
-
-      .intro { margin: 6px 0 0; color: #666; max-width: 58ch; font-size: 14px; }
-      .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid #e5e5e5; }
-      .site-header h1 { grid-column: 1; }
-      .site-header .intro { grid-column: 1; }
-      .header-contact { grid-column: 2; grid-row: 1 / 3; }
-
-      .index-heading {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 12px;
-        color: #666;
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-      .index-heading span { font-variant-numeric: tabular-nums; }
-      .project { border-top: 1px solid #e5e5e5; }
-      .project:last-child { border-bottom: 1px solid #e5e5e5; }
-      .project > summary {
-        display: grid;
-        grid-template-columns: 28px minmax(0, 1fr) auto 16px;
-        grid-template-areas: "number heading technologies indicator";
-        align-items: start;
-        gap: 12px;
-        padding: 18px 0;
-        cursor: pointer;
-        list-style: none;
-      }
-      summary::-webkit-details-marker { display: none; }
-      .number, .category, .indicator { color: #777; font-size: 12px; }
-      .technologies { grid-area: technologies; display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 144px; align-items: center; gap: 10px; padding-top: 4px; color: #666; }
-      .technologies img { display: block; width: 19px; height: 19px; flex: 0 0 auto; }
-      .number { grid-area: number; padding-top: 4px; font-variant-numeric: tabular-nums; }
-      .project-title { font-size: 16px; font-weight: 500; }
-      .project-heading { grid-area: heading; min-width: 0; }
-      .project-title, .project-body { overflow-wrap: anywhere; }
-      .project-title { display: block; }
-      .project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-      .project-tag {
-        padding: 2px 7px;
-        border: 1px solid #e5e5e5;
-        border-radius: 3px;
-        color: #666;
-        font-size: 10px;
-        font-weight: 400;
-        line-height: 1.5;
-      }
-      .indicator { grid-area: indicator; margin-top: 4px; text-align: center; transition: transform 180ms ease; }
-      .project[open] .indicator { transform: rotate(45deg); }
-      .project > summary:hover .project-title { text-decoration: underline; text-underline-offset: 4px; }
-      summary:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-      .project-body { padding: 0 0 22px 40px; max-width: 80ch; }
-      .project-body p { color: #555; }
-      .project-body .project-overview { margin-top: 18px; font-size: 14px; }
-      .project-full-title { margin: 0 0 8px; font-size: 17px; font-weight: 500; }
-      .project-body .project-context { margin: 12px 0; color: #666; font-size: 12px; }
-      .project-metrics { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 24px 0 12px; }
-      .project-metrics div { display: flex; flex-direction: column-reverse; }
-      .project-metrics dt { font-size: 11px; color: #666; }
-      .project-metrics dd { margin: 0; font-size: 23px; letter-spacing: -0.7px; font-variant-numeric: tabular-nums; }
-      .project-body .results-note { color: #777; font-size: 11px; }
-
-      .project-body ul { margin: 16px 0 0; padding-left: 18px; color: #555; font-size: 14px; }
-      .project-body li + li { margin-top: 6px; }
-      .repository-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 22px;
-        padding: 7px 11px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        font-size: 12px;
-        text-decoration: none;
-        min-height: 44px;
-        max-width: 100%;
-      }
-      .repository-link:hover { background: #f5f5f5; border-color: #999; }
-      .repository-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-      .repository-arrow { color: #777; }
-      .project-visual { margin: 22px 0 0; }
-      .project-visual img { display: block; width: 100%; height: auto; max-height: 150px; }
-      .project-visual figcaption { margin-top: 8px; font-size: 11px; color: #777; }
-      @media (prefers-reduced-motion: reduce) { .indicator { transition: none; } }
-      a {
-        color: inherit;
-        text-underline-offset: 4px;
-      }
-
-      a:hover { text-decoration-thickness: 2px; }
-
-      a:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 5px;
-      }
-
-      .social-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .social-links a {
-        display: grid;
-        width: 44px;
-        height: 44px;
-        place-items: center;
-        border: 1px solid #222;
-        border-radius: 50%;
-        text-decoration: none;
-      }
-
-      .social-links a:hover {
-        color: #fff;
-        background: #222;
-      }
-
-      .social-links svg {
-        width: 19px;
-        height: 19px;
-        fill: currentColor;
-      }
-
-      @media (max-width: 600px) {
-        .project > summary {
-          grid-template-columns: 22px minmax(0, 1fr) 20px;
-          grid-template-areas: "number heading indicator"
-                               ". technologies .";
-          gap: 14px 8px;
-          padding: 20px 0;
-        }
-        .project-body { padding-left: 30px; }
-        .technologies { justify-content: flex-start; max-width: 100%; gap: 12px; padding-top: 0; }
-        .technologies img { width: 20px; height: 20px; }
-        .project-tags { gap: 6px; }
-        .project-tag { font-size: 11px; }
-        .project-title { font-size: 16px; line-height: 1.5; }
-      }
-      @media (max-width: 360px) {
-        .project-body { padding-left: 0; }
-      }
-      .project-summary { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; color: #595959; line-height: 1.55; }
-      .project-tag { font-size: 11px; }
-      .case-section { margin-top: 20px; }
-      .case-section h4 { margin: 0 0 5px; font-size: 12px; font-weight: 600; }
-      .case-section p { font-size: 14px; }
-      .project-body .results-note { margin-top: 16px; color: #595959; font-size: 12px; }
-      .technical-details { margin-top: 20px; border-top: 1px solid #e5e5e5; }
-      .technical-details > summary { display: list-item; list-style: disclosure-closed; padding: 12px 0; min-height: 44px; cursor: pointer; font-size: 13px; }
-      .technical-details[open] > summary { list-style: disclosure-open; }
-      .technical-details > div { font-size: 14px; }
-      .technical-details p + p { margin-top: 14px; }
-      @media print { body { max-width: none; padding: 0; } .project > .project-body { display: block; } .technologies, .indicator { display: none; } }
-      .post-date { grid-area: technologies; padding-top: 4px; color: #666; font-size: 12px; white-space: nowrap; }
-      .post-body p + p { margin-top: 16px; }
-      .blog-empty { margin: 0; padding: 20px 0; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; color: #666; font-size: 14px; }
-      @media (max-width: 600px) { .post-date { padding-top: 0; } }
-      .news-feed { border-top: 1px solid #e5e5e5; }
-      .feed-entry { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-bottom: 1px solid #e5e5e5; }
-      .feed-date { font-family: ui-monospace, monospace; font-size: 11px; color: #666; padding-top: 4px; }
-      .feed-content { position: relative; border-left: 1px solid #ddd; padding-left: 22px; min-width: 0; overflow-wrap: anywhere; }
-      .feed-content::before { content: ''; position: absolute; left: -4px; top: 8px; width: 7px; height: 7px; background: #333; border-radius: 50%; }
-      .feed-content .project-tags { margin: 0 0 8px; }
-      .feed-content h3 { margin: 0 0 6px; font-size: 16px; font-weight: 500; }
-      .feed-summary, .post-body { font-size: 14px; color: #555; }
-      .feed-details summary { padding: 12px 0; min-height: 44px; cursor: pointer; font-size: 12px; list-style: disclosure-closed; }
-      .feed-details[open] summary { list-style: disclosure-open; }
-      .feed-empty { display: flex; align-items: baseline; gap: 16px; padding: 22px 0; border-block: 1px solid #e5e5e5; font-size: 14px; color: #555; }
-      .feed-marker { width: 7px; height: 7px; border: 1px solid #777; border-radius: 50%; flex-shrink: 0; }
-      .feed-empty p span { display: block; margin-top: 4px; font-size: 12px; color: #666; }
-      @media (max-width: 600px) { .feed-entry { grid-template-columns: minmax(0, 1fr); gap: 10px; } .feed-date { padding-left: 22px; } }
-      @media (min-width: 850px) {
-        main > section { display: grid; grid-template-columns: 144px minmax(0, 1fr); column-gap: 28px; align-items: start; }
-        main > section > .index-heading { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 18px; }
-        main > section > .index-heading span { font-size: 10px; letter-spacing: 0.06em; }
-        main > section > :not(.index-heading) { grid-column: 2; }
-        .feed-empty { padding: 16px 0; }
-        .project > summary { grid-template-columns: 22px minmax(0, 1fr) auto 16px; gap: 10px; }
-        .project-body { padding-left: 32px; }
-      }
-      @media (max-width: 600px) {
-        .site-header { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding-bottom: 20px; }
-        .header-contact { grid-column: 1; grid-row: auto; margin-top: 16px; }
-        main > section { margin-top: 24px; }
-        .project > summary { padding: 16px 0; row-gap: 10px; }
-        .feed-empty { padding: 14px 0; }
-      }
-      .project-scan { display: grid; gap: 4px; margin-top: 10px; font-size: 12px; line-height: 1.5; color: #444; }
-      .project-scan > span { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
-      .project-scan strong { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: #666; padding-top: 2px; }
-      .project > summary { grid-template-columns: 22px minmax(0, 1fr) 20px; grid-template-areas: "number heading indicator" ". technologies ."; row-gap: 10px; }
-      .project > summary .technologies { max-width: none; justify-content: flex-start; padding-top: 0; gap: 10px; }
-      @media (max-width: 649px) { .project > summary .project-tags { padding-right: 0; } }
-    </style>
+    <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css">
   </head>
   <body>
     <main>
       <header class="site-header">
-      <h1>Evan Wologodzew</h1>
-      <p class="intro">I build machine learning pipelines, data platforms, and analytical tools.</p>
-
-      <div class="header-contact">
-        <nav class="social-links" aria-label="Contact links">
-          <a href="https://linkedin.com/in/evanwolo" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.98h3.42v1.57h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29ZM5.32 7.41a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.04H3.54V8.98H7.1v11.47Z"/></svg>
-          </a>
-          <a href="https://github.com/evanwolo" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
-          </a>
-          <a href="mailto:emweee@rit.edu" aria-label="Email">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Zm9 8.15 8.5-5.31V6.5h-.26L12 11.65 3.76 6.5H3.5v.84L12 12.65Z"/></svg>
-          </a>
-        </nav>
-      </div>
+        <div class="header-profile">
+          <h1>Evan Wologodzew</h1>
+          <section class="profile-flags" aria-label="Flags">
+            <ul class="flag-list">
+              <li><img class="flag-us" src="assets/flags/american_pixel_profile.svg" width="190" height="100" alt="United States flag" title="United States"></li>
+              <li><img src="assets/flags/connecticut_exact_pixel.svg" width="33" height="26" alt="Connecticut flag" title="Connecticut"></li>
+              <li><img src="assets/flags/athos_pixel_flag.svg" width="150" height="100" alt="Mount Athos flag" title="Mount Athos"></li>
+              <li><img src="assets/flags/gemini-svg(1).svg" width="72" height="48" alt="RIT flag" title="Rochester Institute of Technology (RIT)"></li>
+              <li><img src="assets/flags/russian_liberation_army_pixel_refined.svg" width="150" height="100" alt="Russian Liberation Army variant flag" title="Russian Liberation Army (variant)"></li>
+              <li><img src="assets/flags/appeal_to_heaven_pixel_flag.svg" width="192" height="128" alt="An Appeal to Heaven flag" title="An Appeal to Heaven"></li>
+            </ul>
+          </section>
+          <p class="intro">I build predictive models, data pipelines, and analytical tools for judicial vote analysis, parish mapping, and fantasy baseball.</p>
+        </div>
+        <div class="header-contact">
+          <nav class="social-links" aria-label="Contact links">
+            <a href="https://linkedin.com/in/evanwolo" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.98h3.42v1.57h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29ZM5.32 7.41a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.04H3.54V8.98H7.1v11.47Z"/></svg>
+            </a>
+            <a href="https://github.com/evanwolo" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+            </a>
+            <a href="mailto:emweee@rit.edu" aria-label="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Zm9 8.15 8.5-5.31V6.5h-.26L12 11.65 3.76 6.5H3.5v.84L12 12.65Z"/></svg>
+            </a>
+          </nav>
+        </div>
       </header>
 
-      <section aria-labelledby="blog-heading">
-        <!-- BLOG:START -->
-<h2 id="blog-heading" class="index-heading">Blog <span>Latest updates / 00</span></h2>
-<div class="feed-empty"><span class="feed-marker" aria-hidden="true"></span><p>No entries yet.<span>Project notes and updates will appear here.</span></p></div>
-<!-- BLOG:END -->
+      <section id="blog-section" aria-labelledby="blog-heading">
+        <h2 id="blog-heading" class="index-heading">Blog <span>Latest updates / 00</span></h2>
+        <div class="feed-empty">
+          <span class="feed-marker" aria-hidden="true"></span>
+          <p>No entries yet.<span>Project notes and updates will appear here.</span></p>
+        </div>
       </section>
 
-      <section aria-labelledby="projects-heading">
-        <!-- PROJECTS:START -->
-<h2 id="projects-heading" class="index-heading">Selected projects <span>03</span></h2>
-<details class="project" name="projects" id="ecthr-vote-reconstruction">
-  <summary><span class="number">01</span><span class="project-heading"><span class="project-title">ECtHR Vote Reconstruction</span><span class="project-summary">Predicts hidden votes on European Court of Human Rights panels.</span><span class="project-scan"><span><strong>Built</strong> Panel-level ML ensemble with judge priors and procedural NLP.</span><span><strong>Scope</strong> 10,000 ballots / Python pipeline + IEEE capstone report</span></span><span class="project-tags"><span class="project-tag">Machine Learning</span><span class="project-tag">Legal Analytics</span><span class="project-tag">NLP</span></span></span><span class="technologies"><img width="20" height="20" src="assets/python.svg" alt="Python" title="Python"><img width="20" height="20" src="assets/scikit-learn.svg" alt="scikit-learn" title="scikit-learn"><img width="20" height="20" src="assets/pandas.svg" alt="pandas" title="pandas"><img width="20" height="20" src="assets/numpy.svg" alt="NumPy" title="NumPy"></span><span class="indicator" aria-hidden="true">+</span></summary>
-  <div class="project-body">
-    <h3 class="project-full-title">Predicting Partially Masked Judicial Votes on European Court of Human Rights Panels</h3>
-    <p class="project-context">Data Science Capstone (ISTE 470) | Rochester Institute of Technology</p>
-    <div class="case-section"><h4>Problem</h4><p>Some procedural ballots conceal their outcomes, and most masked test ballots involve respondent countries absent from training.</p></div>
-<div class="case-section"><h4>My contribution</h4><p>Built a panel-level prediction pipeline combining dissent indicators, empirical Bayes judge priors, procedural features, and a three-model ensemble.</p></div>
-<div class="case-section"><h4>Result</h4><p>Produced a Python reconstruction pipeline and an IEEE capstone report. The supplied summary reports 96.266% holdout accuracy and 69.03% country-held-out accuracy.</p></div>
-    <p class="results-note">The report and validation artifacts are not linked here. Overall holdout accuracy includes observable merits ballots; the reported masked-ballot accuracy is 83.16%. Country-held-out and significance results require supporting experiment artifacts.</p>
-    <p class="project-context"><strong>Technologies &amp; methods</strong><br>Tools: Python, scikit-learn, pandas, NumPy, Empirical Bayes, TF-IDF, Gradient Boosting</p>
-    <details class="technical-details"><summary>Technical details</summary><div><p>This capstone project investigates judicial behavior and cross-border generalization across 10,000 ballots (7,000 training, 3,000 test) cast on multi-judge European Court of Human Rights (ECtHR) panels. While approximately 75% of the dataset consists of substantive merits rulings with directly observable verdicts (y_i = 1 - violation_vote_i), the remaining 25% (1,818 training and 665 test ballots) covers secondary procedural issues, such as admissibility, damages, and docket strikes, where the outcome label is administratively masked and 88.9% of masked test ballots involve 15 unseen respondent countries. Rather than treating judges as interchangeable text processors, the study tests whether procedural rules, voting coalitions, and national allegiance govern judicial decisions.</p><ul><li>Zero-Contradiction Panel Modeling: Collapsed masked ballots into panel-level equilibria (y_i = M_p XOR d_i) across 126 training and 51 test panels, reducing target degrees of freedom by 13x and eliminating intra-panel voting contradictions.</li><li>Cross-Border Judge &amp; Coalition Features: Estimated leak-free Empirical Bayes judge ideology priors across 7,517 disjoint unmasked merits ballots (N_overlap = 0), quantified national-judge bias shifts (+37.91% pro-government shift on home-country merits cases versus -24.64% on procedural dismissals), and combined 28 structural/clause-parsing features with 450 TF-IDF n-grams in an equally weighted three-model ensemble.</li><li>Validation, Diagnostics &amp; Deliverables: Enforced strict Leave-One-Country-Out (LOGO) validation to raise cold-start accuracy on unseen countries from 57.04% to 69.03% (p = 0.0007), diagnosed a Bayesian shrinkage covariate shift on three Grand Chamber panels, and achieved a 0.96266 holdout leaderboard score (83.16% on masked test ballots) alongside a reproducible Python pipeline and IEEE research paper.</li></ul></div></details>
-
-  </div>
-</details>
-<details class="project" name="projects" id="parish-scraper">
-  <summary><span class="number">02</span><span class="project-heading"><span class="project-title">Orthodox Parish Spatial Warehouse</span><span class="project-summary">Turns fragmented Orthodox parish directories into a searchable spatial warehouse.</span><span class="project-scan"><span><strong>Built</strong> Airflow ETL, fuzzy deduplication, MySQL spatial schema, GeoJSON API.</span><span><strong>Scope</strong> 20 jurisdiction scrapers / North America + Europe</span></span><span class="project-tags"><span class="project-tag">Data Engineering</span><span class="project-tag">Spatial Analytics</span><span class="project-tag">ETL</span></span></span><span class="technologies"><img width="20" height="20" src="assets/airflow.svg" alt="Apache Airflow" title="Apache Airflow"><img width="20" height="20" src="assets/python.svg" alt="Python" title="Python"><img width="20" height="20" src="assets/mysql.svg" alt="MySQL 8.0" title="MySQL 8.0"><img width="20" height="20" src="assets/nodejs.svg" alt="Node.js" title="Node.js"><img width="20" height="20" src="assets/express.svg" alt="Express" title="Express"><img width="20" height="20" src="assets/vite.svg" alt="Vite" title="Vite"></span><span class="indicator" aria-hidden="true">+</span></summary>
-  <div class="project-body">
-    <h3 class="project-full-title">Orthodox Parish Data Warehouse &amp; Spatial Analytics Platform</h3>
-    <p class="project-context"></p>
-    <div class="case-section"><h4>Problem</h4><p>Independent church directories overlap and use inconsistent formats, making geographic and hierarchical analysis difficult.</p></div>
-<div class="case-section"><h4>My contribution</h4><p>Designed an Airflow ingestion pipeline, distance-based entity resolution, a MySQL spatial star schema, and a separate GeoJSON API.</p></div>
-<div class="case-section"><h4>Result</h4><p>Connects jurisdiction records to viewport queries, canonical hierarchy summaries, and Voronoi parish territories.</p></div>
-
-    <p class="project-context"><strong>Technologies &amp; methods</strong><br>Apache Airflow / Python / MySQL 8.0 (Spatial &amp; Star Schema) / Node.js / Express / GeoJSON / Vite</p>
-    <details class="technical-details"><summary>Technical details</summary><div><p>An end-to-end spatial data warehouse and interactive mapping platform tracking Eastern Orthodox parishes, monasteries, and episcopal sees across North America and Europe. Orchestrated with Apache Airflow, the pipeline ingests data from 20 jurisdiction scrapers, resolves duplicates via spherical distance and fuzzy string matching, and populates a MySQL 8.0 Star Schema to serve real-time GeoJSON viewport queries and Voronoi parish territories to a decoupled web client.</p><p>Directory data for Eastern Orthodox parishes is fragmented across independent patriarchal, archdiocesan, and aggregator websites with inconsistent formatting and overlapping listings. The platform separates ingestion, analytical storage, and presentation into three independent tiers.</p><p>An Apache Airflow DAG uses Dynamic Task Mapping to run 20 jurisdiction-specific extractors in parallel, landing raw records into MySQL staging. Transformations standardize clerical titles and addresses, incrementally geocode hashed location keys, and deduplicate entities using source-trust weighting, ST_Distance_Sphere proximity, and token similarity. Validated records load into a Kimball Star Schema with fact_parish_snapshot and six dimensions, SRID 4326 spatial indexes, precomputed Voronoi catchment polygons, and WITH ROLLUP OLAP views. A stateless Node.js REST API uses MBRContains bounding-box filters to deliver lightweight GeoJSON to a standalone SPA.</p><ul><li>ETL Orchestration: Apache Airflow Dynamic Task Mapping extracts, sanitizes, and incrementally geocodes records across 20 North American and European scrapers.</li><li>Dimensional Modeling: MySQL 8.0 Star Schema with fact_parish_snapshot, six dimensions, SRID 4326 spatial indexes, and WITH ROLLUP aggregations across canonical hierarchies.</li><li>Entity Resolution: Spherical distance (ST_Distance_Sphere), fuzzy token matching, and source-trust weighting reconcile overlapping diocesan and aggregator directories.</li><li>Service Decoupling: A stateless Node.js GeoJSON API replaces static JSON snapshots, serving MBRContains viewport queries and Voronoi territory polygons to a standalone frontend.</li></ul></div></details>
-    <a class="repository-link" href="https://github.com/evanwolo/parish-scraper" aria-label="View Orthodox Parish Spatial Warehouse repository on GitHub">View repository <span aria-hidden="true">&#8599;</span></a>
-  </div>
-</details>
-<details class="project" name="projects" id="keeper-league">
-  <summary><span class="number">03</span><span class="project-heading"><span class="project-title">Keeper League</span><span class="project-summary">Ranks fantasy baseball teams using player projections and season statistics.</span><span class="project-scan"><span><strong>Built</strong> Fantrax + FanGraphs integration, ranking engine, scheduled refreshes.</span><span><strong>Scope</strong> 6 projection systems / roster comparisons + power rankings</span></span><span class="project-tags"><span class="project-tag">Fantasy Baseball</span><span class="project-tag">Projections</span><span class="project-tag">Dashboard</span></span></span><span class="technologies"><img width="20" height="20" src="assets/javascript.svg" alt="JavaScript" title="JavaScript"><img width="20" height="20" src="assets/nodejs.svg" alt="Node.js" title="Node.js"><img width="20" height="20" src="assets/github-actions.svg" alt="GitHub Actions" title="GitHub Actions"></span><span class="indicator" aria-hidden="true">+</span></summary>
-  <div class="project-body">
-    <h3 class="project-full-title">Keeper League</h3>
-    <p class="project-context"></p>
-    <div class="case-section"><h4>Problem</h4><p>Roster strength changes across projection systems and as real season performance accumulates.</p></div>
-<div class="case-section"><h4>My contribution</h4><p>Combined Fantrax and FanGraphs data, shared ranking logic, and scheduled refreshes in a browser-based dashboard.</p></div>
-<div class="case-section"><h4>Result</h4><p>Lets league members compare rosters and rankings across six projection systems.</p></div>
-
-    <p class="project-context"><strong>Technologies &amp; methods</strong><br>JavaScript / Node.js / GitHub Actions</p>
-    <details class="technical-details"><summary>Technical details</summary><div><p>A fantasy baseball dashboard for comparing rosters, player projections, and team power rankings.</p><ul><li>Combines roster and statistics data from Fantrax and FanGraphs.</li><li>Compares six projection systems and blends in season performance.</li></ul></div></details>
-    <a class="repository-link" href="https://github.com/evanwolo/keeper-league" aria-label="View Keeper League repository on GitHub">View repository <span aria-hidden="true">&#8599;</span></a>
-  </div>
-</details>
-<!-- PROJECTS:END -->
+      <section class="projects-list" aria-label="Projects">
+        <noscript>
+          <p class="project-context">Enable JavaScript to view interactive project cards, or browse repositories directly on <a href="https://github.com/evanwolo">GitHub</a>.</p>
+        </noscript>
       </section>
-
-
-
     </main>
-
+    <script src="assets/cards.js" defer></script>
   </body>
 </html>

@@ -1,163 +1,146 @@
 [
-    {
-        "id":  "ecthr-vote-reconstruction",
-        "name":  "Predicting Partially Masked Judicial Votes on European Court of Human Rights Panels",
-        "title":  "Predicting Partially Masked Judicial Votes on European Court of Human Rights Panels",
-        "context":  "Data Science Capstone (ISTE 470) | Rochester Institute of Technology",
-        "repository":  null,
-        "description":  "This capstone project investigates judicial behavior and cross-border generalization across 10,000 ballots (7,000 training, 3,000 test) cast on multi-judge European Court of Human Rights (ECtHR) panels. While approximately 75% of the dataset consists of substantive merits rulings with directly observable verdicts (y_i = 1 - violation_vote_i), the remaining 25% (1,818 training and 665 test ballots) covers secondary procedural issues, such as admissibility, damages, and docket strikes, where the outcome label is administratively masked and 88.9% of masked test ballots involve 15 unseen respondent countries. Rather than treating judges as interchangeable text processors, the study tests whether procedural rules, voting coalitions, and national allegiance govern judicial decisions.",
-        "technologies":  [
-                             {
-                                 "icon":  "assets/python.svg",
-                                 "name":  "Python"
-                             },
-                             {
-                                 "icon":  "assets/scikit-learn.svg",
-                                 "name":  "scikit-learn"
-                             },
-                             {
-                                 "icon":  "assets/pandas.svg",
-                                 "name":  "pandas"
-                             },
-                             {
-                                 "icon":  "assets/numpy.svg",
-                                 "name":  "NumPy"
-                             }
-                         ],
-        "methods":  "Tools: Python, scikit-learn, pandas, NumPy, Empirical Bayes, TF-IDF, Gradient Boosting",
-        "highlights":  [
-                           "Zero-Contradiction Panel Modeling: Collapsed masked ballots into panel-level equilibria (y_i = M_p XOR d_i) across 126 training and 51 test panels, reducing target degrees of freedom by 13x and eliminating intra-panel voting contradictions.",
-                           "Cross-Border Judge \u0026 Coalition Features: Estimated leak-free Empirical Bayes judge ideology priors across 7,517 disjoint unmasked merits ballots (N_overlap = 0), quantified national-judge bias shifts (+37.91% pro-government shift on home-country merits cases versus -24.64% on procedural dismissals), and combined 28 structural/clause-parsing features with 450 TF-IDF n-grams in an equally weighted three-model ensemble.",
-                           "Validation, Diagnostics \u0026 Deliverables: Enforced strict Leave-One-Country-Out (LOGO) validation to raise cold-start accuracy on unseen countries from 57.04% to 69.03% (p = 0.0007), diagnosed a Bayesian shrinkage covariate shift on three Grand Chamber panels, and achieved a 0.96266 holdout leaderboard score (83.16% on masked test ballots) alongside a reproducible Python pipeline and IEEE research paper."
-                       ],
-        "resultsNote":  "The report and validation artifacts are not linked here. Overall holdout accuracy includes observable merits ballots; the reported masked-ballot accuracy is 83.16%. Country-held-out and significance results require supporting experiment artifacts.",
-        "tags":  [
-                     "Machine Learning",
-                     "Legal Analytics",
-                     "NLP"
-                 ],
-        "technicalDetails":  [
-                                 "Zero-Contradiction Panel Modeling: Collapsed masked ballots into panel-level equilibria (y_i = M_p XOR d_i) across 126 training and 51 test panels, reducing target degrees of freedom by 13x and eliminating intra-panel voting contradictions.",
-                                 "Cross-Border Judge \u0026 Coalition Features: Estimated leak-free Empirical Bayes judge ideology priors across 7,517 disjoint unmasked merits ballots (N_overlap = 0), quantified national-judge bias shifts (+37.91% pro-government shift on home-country merits cases versus -24.64% on procedural dismissals), and combined 28 structural/clause-parsing features with 450 TF-IDF n-grams in an equally weighted three-model ensemble.",
-                                 "Validation, Diagnostics \u0026 Deliverables: Enforced strict Leave-One-Country-Out (LOGO) validation to raise cold-start accuracy on unseen countries from 57.04% to 69.03% (p = 0.0007), diagnosed a Bayesian shrinkage covariate shift on three Grand Chamber panels, and achieved a 0.96266 holdout leaderboard score (83.16% on masked test ballots) alongside a reproducible Python pipeline and IEEE research paper."
-                             ],
-        "displayName":  "ECtHR Vote Reconstruction",
-        "summary":  "Predicts hidden votes on European Court of Human Rights panels.",
-        "problem":  "Some procedural ballots conceal their outcomes, and most masked test ballots involve respondent countries absent from training.",
-        "contribution":  "Built a panel-level prediction pipeline combining dissent indicators, empirical Bayes judge priors, procedural features, and a three-model ensemble.",
-        "outcome":  "Produced a Python reconstruction pipeline and an IEEE capstone report. The supplied summary reports 96.266% holdout accuracy and 69.03% country-held-out accuracy.",
-        "scanBuilt":  "Panel-level ML ensemble with judge priors and procedural NLP.",
-        "scanResult":  "10,000 ballots / Python pipeline + IEEE capstone report"
-    },
-    {
-        "id":  "parish-scraper",
-        "repository":  "https://github.com/evanwolo/parish-scraper",
-        "name":  "Orthodox Parish Data Warehouse \u0026 Spatial Analytics Platform",
-        "description":  "An end-to-end spatial data warehouse and interactive mapping platform tracking Eastern Orthodox parishes, monasteries, and episcopal sees across North America and Europe. Orchestrated with Apache Airflow, the pipeline ingests data from 20 jurisdiction scrapers, resolves duplicates via spherical distance and fuzzy string matching, and populates a MySQL 8.0 Star Schema to serve real-time GeoJSON viewport queries and Voronoi parish territories to a decoupled web client.",
-        "technologies":  [
-                             {
-                                 "icon":  "assets/airflow.svg",
-                                 "name":  "Apache Airflow"
-                             },
-                             {
-                                 "icon":  "assets/python.svg",
-                                 "name":  "Python"
-                             },
-                             {
-                                 "icon":  "assets/mysql.svg",
-                                 "name":  "MySQL 8.0"
-                             },
-                             {
-                                 "icon":  "assets/nodejs.svg",
-                                 "name":  "Node.js"
-                             },
-                             {
-                                 "icon":  "assets/express.svg",
-                                 "name":  "Express"
-                             },
-                             {
-                                 "icon":  "assets/vite.svg",
-                                 "name":  "Vite"
-                             }
-                         ],
-        "visual":  {
-                       "caption":  "Multiple directories. One connected dataset.",
-                       "alt":  "Diagram of directory records merging into one dataset",
-                       "src":  "assets/parish-scraper.svg"
-                   },
-        "highlights":  [
-                           "ETL Orchestration: Apache Airflow Dynamic Task Mapping extracts, sanitizes, and incrementally geocodes records across 20 North American and European scrapers.",
-                           "Dimensional Modeling: MySQL 8.0 Star Schema with fact_parish_snapshot, six dimensions, SRID 4326 spatial indexes, and WITH ROLLUP aggregations across canonical hierarchies.",
-                           "Entity Resolution: Spherical distance (ST_Distance_Sphere), fuzzy token matching, and source-trust weighting reconcile overlapping diocesan and aggregator directories.",
-                           "Service Decoupling: A stateless Node.js GeoJSON API replaces static JSON snapshots, serving MBRContains viewport queries and Voronoi territory polygons to a standalone frontend."
-                       ],
-        "methods":  "Apache Airflow / Python / MySQL 8.0 (Spatial \u0026 Star Schema) / Node.js / Express / GeoJSON / Vite",
-        "overview":  [
-                         "Directory data for Eastern Orthodox parishes is fragmented across independent patriarchal, archdiocesan, and aggregator websites with inconsistent formatting and overlapping listings. The platform separates ingestion, analytical storage, and presentation into three independent tiers.",
-                         "An Apache Airflow DAG uses Dynamic Task Mapping to run 20 jurisdiction-specific extractors in parallel, landing raw records into MySQL staging. Transformations standardize clerical titles and addresses, incrementally geocode hashed location keys, and deduplicate entities using source-trust weighting, ST_Distance_Sphere proximity, and token similarity. Validated records load into a Kimball Star Schema with fact_parish_snapshot and six dimensions, SRID 4326 spatial indexes, precomputed Voronoi catchment polygons, and WITH ROLLUP OLAP views. A stateless Node.js REST API uses MBRContains bounding-box filters to deliver lightweight GeoJSON to a standalone SPA."
-                     ],
-        "tags":  [
-                     "Data Engineering",
-                     "Spatial Analytics",
-                     "ETL"
-                 ],
-        "technicalDetails":  [
-                                 "ETL Orchestration: Apache Airflow Dynamic Task Mapping extracts, sanitizes, and incrementally geocodes records across 20 North American and European scrapers.",
-                                 "Dimensional Modeling: MySQL 8.0 Star Schema with fact_parish_snapshot, six dimensions, SRID 4326 spatial indexes, and WITH ROLLUP aggregations across canonical hierarchies.",
-                                 "Entity Resolution: Spherical distance (ST_Distance_Sphere), fuzzy token matching, and source-trust weighting reconcile overlapping diocesan and aggregator directories.",
-                                 "Service Decoupling: A stateless Node.js GeoJSON API replaces static JSON snapshots, serving MBRContains viewport queries and Voronoi territory polygons to a standalone frontend."
-                             ],
-        "displayName":  "Orthodox Parish Spatial Warehouse",
-        "summary":  "Turns fragmented Orthodox parish directories into a searchable spatial warehouse.",
-        "problem":  "Independent church directories overlap and use inconsistent formats, making geographic and hierarchical analysis difficult.",
-        "contribution":  "Designed an Airflow ingestion pipeline, distance-based entity resolution, a MySQL spatial star schema, and a separate GeoJSON API.",
-        "outcome":  "Connects jurisdiction records to viewport queries, canonical hierarchy summaries, and Voronoi parish territories.",
-        "scanBuilt":  "Airflow ETL, fuzzy deduplication, MySQL spatial schema, GeoJSON API.",
-        "scanResult":  "20 jurisdiction scrapers / North America + Europe"
-    },
-    {
-        "id":  "keeper-league",
-        "repository":  "https://github.com/evanwolo/keeper-league",
-        "name":  "Keeper League",
-        "description":  "A fantasy baseball dashboard for comparing rosters, player projections, and team power rankings.",
-        "technologies":  [
-                             {
-                                 "icon":  "assets/javascript.svg",
-                                 "name":  "JavaScript"
-                             },
-                             {
-                                 "icon":  "assets/nodejs.svg",
-                                 "name":  "Node.js"
-                             },
-                             {
-                                 "icon":  "assets/github-actions.svg",
-                                 "name":  "GitHub Actions"
-                             }
-                         ],
-        "visual":  {
-                       "caption":  "Roster strength, at a glance. Illustrative rankings.",
-                       "alt":  "Illustrative team rankings chart, not actual league data",
-                       "src":  "assets/keeper-league.svg"
-                   },
-        "highlights":  [
-                           "Combines roster and statistics data from Fantrax and FanGraphs.",
-                           "Compares six projection systems and blends in season performance."
-                       ],
-        "tags":  [
-                     "Fantasy Baseball",
-                     "Projections",
-                     "Dashboard"
-                 ],
-        "technicalDetails":  [
-                                 "Combines roster and statistics data from Fantrax and FanGraphs.",
-                                 "Compares six projection systems and blends in season performance."
-                             ],
-        "displayName":  "Keeper League",
-        "summary":  "Ranks fantasy baseball teams using player projections and season statistics.",
-        "problem":  "Roster strength changes across projection systems and as real season performance accumulates.",
-        "contribution":  "Combined Fantrax and FanGraphs data, shared ranking logic, and scheduled refreshes in a browser-based dashboard.",
-        "outcome":  "Lets league members compare rosters and rankings across six projection systems.",
-        "scanBuilt":  "Fantrax + FanGraphs integration, ranking engine, scheduled refreshes.",
-        "scanResult":  "6 projection systems / roster comparisons + power rankings"
-    }
+  {
+    "id": "ecthr-vote-reconstruction",
+    "name": "Reconstructing Judicial Votes in the European Court of Human Rights",
+    "context": "Data Science Capstone (ISTE 470) | Rochester Institute of Technology",
+    "repository": null,
+    "description": "A machine learning pipeline for reconstructing missing judicial votes in European Court of Human Rights decisions. The system combines voting histories, panel composition, procedural information, and decision text to predict individual votes while preserving each panel's recorded outcome.",
+    "technologies": [
+      {
+        "icon": "assets/icons/python.svg",
+        "name": "Python"
+      },
+      {
+        "icon": "assets/icons/scikit-learn.svg",
+        "name": "scikit-learn"
+      },
+      {
+        "icon": "assets/icons/pandas.svg",
+        "name": "pandas"
+      },
+      {
+        "icon": "assets/icons/numpy.svg",
+        "name": "NumPy"
+      }
+    ],
+    "methods": "Python / scikit-learn / pandas / NumPy / Empirical Bayes / TF-IDF / Gradient Boosting",
+    "resultsNote": "The paper reports a public leaderboard score of 0.96266. Its full-test and masked-vote accuracy figures are estimates, and the reported country-held-out validation results require additional experiment artifacts for independent verification.",
+    "tags": [
+      "Machine Learning",
+      "Legal Analytics",
+      "NLP",
+      "Vote Reconstruction",
+      "Empirical Bayes",
+      "TF-IDF",
+      "Gradient Boosting",
+      "Ensemble Modeling"
+    ],
+    "technicalDetails": [
+      "Developed a panel-aware prediction system that reconstructs individual votes from shared outcomes and dissent records, maintaining consistency across 126 training panels and 51 test panels.",
+      "Analyzed 7,517 votes with observable outcomes to estimate judicial voting tendencies, using empirical Bayes smoothing to account for judges with limited voting histories.",
+      "Built a three-model ensemble combining judicial voting patterns, 28 structural and procedural features, and 450 TF-IDF text features extracted from court decisions.",
+      "Designed the evaluation around generalization to countries absent from the training data, addressing the limited usefulness of country-specific historical patterns."
+    ],
+    "summary": "A machine learning system that reconstructs missing judicial votes using panel voting patterns, judicial histories, and court decision text.",
+    "problem": "The dataset contains 10,000 judicial votes, including procedural votes whose outcomes are not directly recorded. Many test cases also involve countries absent from the training data, limiting the reliability of country-specific historical patterns.",
+    "contribution": "Designed and implemented a Python prediction pipeline combining judicial voting histories, procedural features, and natural language processing. Rather than predicting each vote independently, the system reconstructs votes jointly within each judicial panel to respect recorded dissent patterns.",
+    "outcome": "Delivered a working prediction pipeline and capstone research paper. The paper reports a public leaderboard score of 0.96266, with additional performance estimates documented separately from independently scored results."
+  },
+  {
+    "id": "parish-scraper",
+    "repository": "https://github.com/evanwolo/parish-scraper",
+    "name": "Orthodox Parish Data Warehouse and Map",
+    "description": "An automated data platform that collects and consolidates Eastern Orthodox parish records from 20 directories across North America and Europe. It combines ETL pipelines, spatial databases, and an interactive map to make fragmented church directory data searchable and geographically consistent.",
+    "technologies": [
+      {
+        "icon": "assets/icons/airflow.svg",
+        "name": "Apache Airflow"
+      },
+      {
+        "icon": "assets/icons/python.svg",
+        "name": "Python"
+      },
+      {
+        "icon": "assets/icons/mysql.svg",
+        "name": "MySQL 8.0"
+      },
+      {
+        "icon": "assets/icons/nodejs.svg",
+        "name": "Node.js"
+      },
+      {
+        "icon": "assets/icons/express.svg",
+        "name": "Express"
+      },
+      {
+        "icon": "assets/icons/vite.svg",
+        "name": "Vite"
+      }
+    ],
+    "methods": "Apache Airflow / Python / MySQL 8.0 / Spatial SQL / Star Schema / Node.js / Express / GeoJSON / Vite",
+    "overview": [
+      "Church directories frequently contain overlapping records, inconsistent naming conventions, and incomplete addresses. The pipeline reconciles these sources through standardized records, geocoding, and duplicate detection.",
+      "Apache Airflow coordinates collection and processing, MySQL supports spatial queries and historical snapshots, and a Node.js API serves geographic data to an interactive web map."
+    ],
+    "tags": [
+      "Data Engineering",
+      "Spatial Analytics",
+      "ETL",
+      "Web Scraping",
+      "Geocoding",
+      "Deduplication",
+      "Spatial SQL",
+      "Web Mapping"
+    ],
+    "technicalDetails": [
+      "Built 20 Python directory scrapers orchestrated through Apache Airflow dynamic task mapping, automating data collection, normalization, and database loading.",
+      "Implemented duplicate detection using geographic proximity, name similarity, and source reliability to reconcile overlapping parish records.",
+      "Designed a MySQL spatial data warehouse with six dimensions, parish snapshots, and spatial indexes. Hierarchical ROLLUP queries support jurisdiction-level reporting.",
+      "Developed a Node.js and Express API that serves bounding-box-filtered GeoJSON to a Vite frontend, reducing the geographic data returned for each map view.",
+      "Implemented Voronoi-based geographic analysis to visualize the areas nearest to individual parishes."
+    ],
+    "summary": "A data engineering platform that consolidates 20 Orthodox church directories into a spatial data warehouse and interactive geographic directory.",
+    "problem": "Orthodox parish information is scattered across independent jurisdictional directories, each with different naming conventions, geographic coverage, and record formats. Duplicate and inconsistent entries make comprehensive searches and geographic analysis difficult.",
+    "contribution": "Designed the end-to-end data pipeline, from automated scraping and Airflow orchestration to record reconciliation, spatial database design, and API development. Integrated the resulting dataset into an interactive web map.",
+    "outcome": "Created a unified geographic directory for exploring Orthodox parishes, monasteries, and bishops' seats across jurisdictions, with automated data collection and spatial analysis capabilities."
+  },
+  {
+    "id": "keeper-league",
+    "repository": "https://github.com/evanwolo/keeper-league",
+    "name": "Keeper League",
+    "description": "A fantasy baseball analytics dashboard that combines league rosters, player statistics, and six projection systems to evaluate team strength. Automated data updates keep rankings aligned with current-season performance.",
+    "technologies": [
+      {
+        "icon": "assets/icons/javascript.svg",
+        "name": "JavaScript"
+      },
+      {
+        "icon": "assets/icons/nodejs.svg",
+        "name": "Node.js"
+      },
+      {
+        "icon": "assets/icons/github-actions.svg",
+        "name": "GitHub Actions"
+      }
+    ],
+    "tags": [
+      "Fantasy Baseball",
+      "Projections",
+      "Dashboard",
+      "Sports Analytics",
+      "Roster Analysis",
+      "Data Integration",
+      "Team Rankings",
+      "Scheduled Refreshes"
+    ],
+    "technicalDetails": [
+      "Integrated Fantrax league rosters with FanGraphs player statistics and projections, combining data from separate sources into a consistent dashboard.",
+      "Developed team-ranking calculations using six projection systems alongside observed player performance to compare roster strength throughout the season.",
+      "Automated scheduled data collection and refreshes through GitHub Actions, keeping projections and team comparisons up to date."
+    ],
+    "summary": "A fantasy baseball analytics dashboard that integrates roster data, player statistics, and six projection systems to compare and rank league teams.",
+    "problem": "Fantasy baseball projections vary between models, while actual player performance changes throughout the season. Evaluating competing rosters requires combining these sources into a consistent framework rather than relying on a single projection system.",
+    "contribution": "Built the data integration and ranking pipeline connecting Fantrax rosters with FanGraphs statistics and projections. Developed the dashboard and automated recurring data updates using GitHub Actions.",
+    "outcome": "Delivered a centralized dashboard where league members can compare roster strength across multiple projection systems and follow changes in team rankings throughout the season."
+  }
 ]
