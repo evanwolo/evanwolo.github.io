@@ -1,8 +1,39 @@
 'use strict';
 
-function renderProjectHero(projects) {
+function renderFeatureSpotlight(projects, experience = []) {
+  const projectFeatures = projects.map((project) => ({
+    ...project,
+    title: project.displayName || project.name,
+    category: 'Project',
+    description: project.summary || project.description,
+    href: `#${project.id}`,
+    linkLabel: 'Explore project',
+  }));
+  const experienceFeatures = [...experience]
+    .sort((a, b) => (b.endDate || b.startDate || '').localeCompare(a.endDate || a.startDate || ''))
+    .map((entry) => ({
+    id: `experience-${entry.id}`,
+    title: entry.title,
+    category: 'Professional experience',
+    description: entry.summary || `${entry.organization}. ${typeof entry.highlights[0] === 'string' ? entry.highlights[0] : entry.highlights[0]?.text || ''}`,
+    period: entry.startDate && entry.endDate ? { start: entry.startDate, end: entry.endDate } : null,
+    technologies: entry.technologies,
+    metrics: entry.metrics,
+    href: `#experience-${entry.id}`,
+    linkLabel: 'View experience',
+  }));
+  const independentFeatures = [...document.querySelectorAll('.independent-list article')].map((article) => ({
+    id: article.id,
+    title: article.querySelector('h3').textContent,
+    category: 'Independent work',
+    description: article.querySelector('p').textContent,
+    href: `#${article.id}`,
+    linkLabel: 'Read more',
+  }));
+  // Always lead with the most recent professional experience.
+  const features = [...experienceFeatures, ...projectFeatures.slice(0, 1), ...independentFeatures, ...projectFeatures.slice(1)];
   const hero = document.getElementById('project-hero');
-  if (!hero || !projects.length) return;
+  if (!hero || !features.length) return;
 
   const track = hero.querySelector('.hero-track');
   const announcement = hero.querySelector('.hero-announcement');
@@ -10,38 +41,45 @@ function renderProjectHero(projects) {
   let activeIndex = 0;
   let scrollFrame;
 
-  const panels = projects.map((project, index) => {
-    const title = project.displayName || project.name;
+  const panels = features.map((feature, index) => {
+    const title = feature.title;
     const trigger = el('button', {
       type: 'button', className: 'hero-trigger',
-      id: `hero-trigger-${project.id}`,
+      id: `hero-trigger-${feature.id}`,
       'aria-label': `Show ${title}`,
       'aria-expanded': 'false',
-      'aria-controls': `hero-content-${project.id}`,
+      'aria-controls': `hero-content-${feature.id}`,
     }, [
-      el('span', { className: 'hero-category', textContent: project.tags?.[0] || 'Selected project', 'aria-hidden': 'true' }),
+      el('span', { className: 'hero-category', textContent: feature.category, 'aria-hidden': 'true' }),
       el('span', { className: 'hero-panel-label', textContent: title, 'aria-hidden': 'true' }),
     ]);
     const link = el('a', {
-      className: 'hero-project-link', href: `#${project.id}`,
+      className: 'hero-project-link', href: feature.href,
       'aria-label': `Explore ${title}`,
-    }, [document.createTextNode('Explore project'), el('span', { textContent: '\u2197', 'aria-hidden': 'true' })]);
+    }, [document.createTextNode(feature.linkLabel), el('span', { textContent: '\u2197', 'aria-hidden': 'true' })]);
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const card = document.getElementById(project.id);
-      if (!card) return;
+      const card = document.getElementById(feature.href.slice(1));
+      if (!card?.classList.contains('flip-card')) return;
       event.preventDefault();
       if (!card.classList.contains('is-flipped')) card.querySelector('.flip-open').click();
       else card.querySelector('.flip-close').focus({ preventScroll: true });
       card.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
     });
-    const metric = project.metrics?.[0];
+    const metric = feature.metrics?.[0];
     const content = el('div', {
-      className: 'hero-panel-content', id: `hero-content-${project.id}`,
-      role: 'region', 'aria-labelledby': `hero-trigger-${project.id}`, 'aria-hidden': 'true',
+      className: 'hero-panel-content', id: `hero-content-${feature.id}`,
+      role: 'region', 'aria-labelledby': `hero-trigger-${feature.id}`, 'aria-hidden': 'true',
     }, [
+      buildProjectImage(feature.image, 'hero-visual'),
       el('h3', { textContent: title }),
-      el('p', { className: 'hero-description', textContent: project.summary || project.description }),
+      feature.period ? el('p', { className: 'hero-period' }, [
+        el('time', { datetime: feature.period.start, textContent: formatMonthYear(feature.period.start) }),
+        document.createTextNode(' \u2013 '),
+        el('time', { datetime: feature.period.end, textContent: formatMonthYear(feature.period.end) }),
+      ]) : null,
+      feature.technologies?.length ? el('div', { className: 'technologies technology-row', role: 'group', 'aria-label': 'Technologies used' }, feature.technologies.map(buildTechnologyIcon)) : null,
+      el('p', { className: 'hero-description', textContent: feature.description }),
       el('div', { className: 'hero-bottom' }, [
         link,
         metric ? el('dl', { className: 'hero-fact' }, [
@@ -52,7 +90,7 @@ function renderProjectHero(projects) {
     content.inert = true;
     const panel = el('article', {
       className: 'hero-panel', 'aria-roledescription': 'slide',
-      'aria-label': `${index + 1} of ${projects.length}: ${title}`,
+      'aria-label': `${index + 1} of ${features.length}: ${title}`,
     }, [trigger, content]);
     trigger.addEventListener('click', () => select(index));
     trigger.addEventListener('keydown', (event) => {
@@ -94,7 +132,7 @@ function renderProjectHero(projects) {
       content.inert = !active;
       content.setAttribute('aria-hidden', String(!active));
     });
-    if (announce) announcement.textContent = `Project ${activeIndex + 1} of ${panels.length}: ${projects[activeIndex].displayName || projects[activeIndex].name}`;
+    if (announce) announcement.textContent = `Feature ${activeIndex + 1} of ${panels.length}: ${features[activeIndex].title}`;
     if (moveFocus) panels[activeIndex].querySelector('.hero-trigger').focus({ preventScroll: true });
     centerActivePanel();
   }

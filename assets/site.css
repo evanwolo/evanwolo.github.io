@@ -226,8 +226,15 @@ summary:focus-visible { outline: 2.25px solid currentColor; outline-offset: 5.62
 .repository-link:hover { background: #eee; border-color: #999; }
 .repository-link svg { display: block; width: 20.25px; height: 20.25px; flex: 0 0 auto; fill: currentColor; }
 .repository-arrow { color: var(--ink-secondary); }
-.project-visual { margin: 24.75px 0 0; }
-.project-visual img { display: block; width: 100%; height: auto; max-height: 168.75px; }
+.project-visual { margin: 0; min-width: 0; }
+.project-visual img { display: block; width: 100%; height: auto; }
+.project-preview-link { display: block; position: relative; border: 1px solid #bbb; background: #f2f2ef; text-decoration: none; }
+.project-preview-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.project-preview-label { display: block; padding: 6.75px 9px; border-top: 1px solid #bbb; color: #444; background: #f7f7f4; font-size: var(--type-label); font-weight: var(--weight-label); line-height: 1.4; text-align: right; }
+.project-preview-link:hover .project-preview-label { color: #222; text-decoration: underline; }
+.flip-front.has-project-image { grid-template-areas: "visual" "heading"; align-content: start; gap: 18px; }
+.has-project-image > .project-visual { grid-area: visual; }
+.project-image-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 9px; font-size: var(--type-small); }
 .project-visual figcaption { margin-top: 9px; font-size: var(--type-label); font-weight: var(--weight-label); color: var(--ink-secondary); }
 @media (prefers-reduced-motion: reduce) { .indicator { transition: none; } }
 a {
@@ -251,8 +258,8 @@ a:focus-visible {
 
 .social-links a {
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 60px;
+  height: 60px;
   place-items: center;
   border: 1px solid #999;
   border-radius: 50%;
@@ -265,8 +272,8 @@ a:focus-visible {
 }
 
 .social-links svg {
-  width: 21px;
-  height: 21px;
+  width: 28px;
+  height: 28px;
   fill: currentColor;
 }
 
@@ -335,14 +342,23 @@ a:focus-visible {
   --project-min-columns: 3;
   display: grid;
   grid-template-columns: repeat(var(--project-columns, var(--project-min-columns)), minmax(0, 1fr));
-  gap: 27px;
+  gap: 0 27px;
   align-items: stretch;
+  border-bottom: var(--divider);
 }
 .projects-list > .project {
   grid-column: auto;
   min-width: 0;
-  border-bottom: var(--divider);
+  border-bottom: 0;
 }
+.technology-name { font-size: var(--type-small); font-weight: var(--weight-label); }
+.technology-row { justify-content: flex-start; max-width: none; margin-top: 11.25px; padding-top: 0; }
+.technology-row img, .technologies img { object-fit: contain; }
+.independent-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 27px; border-top: var(--divider); }
+.independent-list article { min-width: 0; padding-block: 22.5px; border-bottom: var(--divider); }
+.independent-list h3 { margin: 0 0 11.25px; font-size: var(--type-title); line-height: 1.2; }
+.independent-list p { color: var(--ink-secondary); }
+@media (width < 956.25px) { .independent-list { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .projects-list .project-body { padding-left: 0; max-width: none; }
 @media (width < 956.25px) {
   .projects-list { --project-min-columns: 2; }

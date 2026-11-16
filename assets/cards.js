@@ -15,6 +15,17 @@ const TECHNOLOGY_URLS = {
   NumPy: 'https://numpy.org/',
   JavaScript: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
   'GitHub Actions': 'https://github.com/features/actions',
+  Linux: 'https://www.kernel.org/',
+  'Red Hat Enterprise Linux (RHEL)': 'https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux',
+  Ubuntu: 'https://ubuntu.com/',
+  'Azure OpenAI': 'https://learn.microsoft.com/en-us/azure/ai-services/openai/',
+  'Azure AI Search': 'https://learn.microsoft.com/en-us/azure/search/',
+  FastAPI: 'https://fastapi.tiangolo.com/',
+  React: 'https://react.dev/',
+  Ansible: 'https://www.ansible.com/',
+  Zabbix: 'https://www.zabbix.com/',
+  'NVIDIA CUDA': 'https://developer.nvidia.com/cuda-toolkit',
+  PyTorch: 'https://pytorch.org/',
 };
 const GITHUB_PATH = 'M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z';
 
@@ -43,6 +54,26 @@ function createGithubIcon() {
   return svg;
 }
 
+function buildTechnologyIcon(tech) {
+  const icon = tech.icon ? el('img', {
+    width: '20',
+    height: '20',
+    src: tech.icon,
+    alt: tech.name,
+  }) : el('span', { className: 'technology-name', textContent: tech.name });
+  const href = TECHNOLOGY_URLS[tech.name];
+  if (!href) return icon;
+  const link = el('a', {
+    href,
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    title: tech.name,
+    'aria-label': `${tech.name} official website (opens in a new tab)`,
+  }, [icon]);
+  link.addEventListener('click', (event) => event.stopPropagation());
+  return link;
+}
+
 function renderTags(tags = []) {
   return el(
     'div',
@@ -54,6 +85,24 @@ function renderTags(tags = []) {
 function formatDate(isoDate) {
   const [year, month, day] = isoDate.split('-');
   return `${day} ${MONTHS[Number(month) - 1]} ${year}`;
+}
+
+function buildProjectImage(image, className = 'project-visual') {
+  if (!image?.src) return null;
+  return el('figure', { className }, [
+    el('a', {
+      className: 'project-preview-link', href: image.src,
+      target: '_blank', rel: 'noopener noreferrer',
+      'aria-label': 'View full-size project image (opens in a new tab)',
+    }, [
+      el('img', {
+        src: image.src, alt: image.alt || '',
+        width: image.width, height: image.height,
+        loading: 'lazy', decoding: 'async',
+      }),
+      el('span', { className: 'project-preview-label', 'aria-hidden': 'true', textContent: 'View full size \u2197' }),
+    ]),
+  ]);
 }
 
 function buildProjectCard(project) {
@@ -77,25 +126,7 @@ function buildProjectCard(project) {
     el(
       'span',
       { className: 'technologies' },
-      technologies.map((tech) => {
-        const icon = el('img', {
-          width: '20',
-          height: '20',
-          src: tech.icon,
-          alt: tech.name,
-          title: tech.name,
-        });
-        const href = TECHNOLOGY_URLS[tech.name];
-        if (!href) return icon;
-        const link = el('a', {
-          href,
-          target: '_blank',
-          rel: 'noopener noreferrer',
-          'aria-label': `${tech.name} official website (opens in a new tab)`,
-        }, [icon]);
-        link.addEventListener('click', (event) => event.stopPropagation());
-        return link;
-      })
+      technologies.map(buildTechnologyIcon)
     ),
     el('span', { className: 'project-summary', textContent: summaryText }),
     el(
@@ -108,9 +139,10 @@ function buildProjectCard(project) {
   const front = el(
     'div',
     {
-      className: 'flip-front',
+      className: project.image?.src ? 'flip-front has-project-image' : 'flip-front',
     },
     [
+      buildProjectImage(project.image),
       heading,
     ]
   );
@@ -130,6 +162,7 @@ function buildProjectCard(project) {
 
   const techContext = el('p', { className: 'project-context' }, [
     el('strong', { textContent: 'Technologies & methods' }),
+    el('span', { className: 'technologies technology-row', role: 'group', 'aria-label': 'Technologies used' }, technologies.map(buildTechnologyIcon)),
     document.createElement('br'),
     document.createTextNode(tools),
   ]);
@@ -137,7 +170,6 @@ function buildProjectCard(project) {
   const detailsBox = el('details', { className: 'technical-details' }, [
     el('summary', { textContent: 'Technical details' }),
     el('div', {}, [
-      el('p', { textContent: description }),
       ...overviewItems.map((paragraph) => el('p', { textContent: paragraph })),
       el(
         'ul',
@@ -170,6 +202,12 @@ function buildProjectCard(project) {
           )
         : null,
       project.context ? el('p', { className: 'project-context', textContent: project.context }) : null,
+      project.image?.src ? el('a', {
+        className: 'project-image-link', href: project.image.src,
+        target: '_blank', rel: 'noopener noreferrer',
+        'aria-label': `View ${name} image at full size (opens in a new tab)`,
+        textContent: 'View full-size project image',
+      }) : null,
       ...sections,
       project.resultsNote ? el('p', { className: 'results-note', textContent: project.resultsNote }) : null,
       techContext,
@@ -209,7 +247,10 @@ function buildProjectCard(project) {
     (showBack ? close : openButton).focus({ preventScroll: true });
   }
 
-  front.addEventListener('click', () => flip(true));
+  front.addEventListener('click', (event) => {
+    if (event.target.closest('.project-preview-link')) return;
+    flip(true);
+  });
   close.addEventListener('click', () => flip(false));
   back.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
@@ -275,8 +316,8 @@ function renderExperience(experience) {
   const section = document.getElementById('experience-section');
   if (!section) return;
   const list = section.querySelector('.experience-list');
-  // Keep every role in the same layout, newest first.
-  const sorted = [...experience].sort((a, b) => (b.startDate || '').localeCompare(a.startDate || ''));
+  // Order completed roles by end date, newest first.
+  const sorted = [...experience].sort((a, b) => (b.endDate || b.startDate || '').localeCompare(a.endDate || a.startDate || ''));
   const entries = sorted.map((entry) => {
     const titleId = `experience-${entry.id}-title`;
     const period = entry.startDate && entry.endDate
@@ -290,23 +331,36 @@ function renderExperience(experience) {
       el('h3', { id: titleId, textContent: entry.title }),
       el('div', { className: 'experience-affiliation' }, [
         el('p', { className: 'experience-organization', textContent: entry.organization }),
+        entry.department ? el('p', { className: 'experience-scope', textContent: entry.department }) : null,
         entry.context ? el('p', { className: 'experience-scope', textContent: entry.context }) : null,
       ]),
     ]);
     const metrics = entry.metrics || [];
-    return el('article', { className: 'experience-entry', 'aria-labelledby': titleId }, [
-      period,
+    return el('article', { id: `experience-${entry.id}`, className: 'experience-entry', 'aria-labelledby': titleId }, [
+      el('div', { className: 'experience-meta' }, [
+        period,
+        (entry.technologies || []).length ? el('div', {
+          className: 'experience-technologies',
+          role: 'group',
+          'aria-label': 'Technologies used',
+        }, entry.technologies.map(buildTechnologyIcon)) : null,
+      ]),
       el('div', { className: 'experience-record' }, [
         heading,
-        (entry.highlights || []).length ? el('ul', { className: 'experience-highlights' },
-          entry.highlights.map((text) => el('li', { textContent: text }))
-        ) : null,
         metrics.length ? el('dl', { className: 'experience-metrics' }, metrics.map((item) =>
           el('div', {}, [
             el('dt', { textContent: item.label }),
             el('dd', { textContent: item.value }),
           ])
         )) : null,
+        (entry.highlights || []).length ? el('ul', { className: 'experience-highlights' },
+          entry.highlights.map((highlight) => typeof highlight === 'string'
+            ? el('li', { textContent: highlight })
+            : el('li', {}, [
+              el('strong', { className: 'experience-topic', textContent: `${highlight.label}. ` }),
+              document.createTextNode(highlight.text),
+            ]))
+        ) : null,
       ]),
     ]);
   });
@@ -326,7 +380,9 @@ async function loadExperience() {
   try {
     const response = await fetch('experience.json');
     if (!response.ok) throw new Error(`Failed to load experience.json (${response.status})`);
-    renderExperience(await response.json());
+    const experience = await response.json();
+    renderExperience(experience);
+    return experience;
   } catch (error) {
     console.error(error);
     section.hidden = false;
@@ -340,9 +396,7 @@ function updateProjectRows() {
   const list = document.querySelector('.projects-list');
   const cards = [...list.querySelectorAll('.flip-card')];
   const minimum = parseInt(getComputedStyle(list).getPropertyValue('--project-min-columns'), 10) || 1;
-  let columns = Math.max(1, Math.min(minimum, cards.length));
-  // Widen each row until every project fits in a complete rectangle.
-  while (cards.length % columns !== 0) columns += 1;
+  const columns = Math.max(1, Math.min(minimum, cards.length));
   list.style.setProperty('--project-columns', String(columns));
   document.getElementById('project-count').textContent = `${String(cards.length).padStart(2, '0')} ${cards.length === 1 ? 'project' : 'projects'}`;
 }
@@ -402,7 +456,19 @@ async function init() {
     if (!projectsRes.ok) throw new Error(`Failed to load projects.json (${projectsRes.status})`);
     const projects = await projectsRes.json();
     projectsList.replaceChildren(...projects.map(buildProjectCard));
-    renderProjectHero(projects);
+    function openLinkedProject() {
+      const card = document.getElementById(window.location.hash.slice(1));
+      if (!card?.classList.contains('flip-card')) return;
+      if (!card.classList.contains('is-flipped')) card.querySelector('.flip-open').click();
+      card.scrollIntoView({ block: 'center' });
+    }
+    window.addEventListener('hashchange', openLinkedProject);
+    document.querySelectorAll('[data-project-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (link.hash === window.location.hash) openLinkedProject();
+      });
+    });
+    renderFeatureSpotlight(projects, await experienceReady);
     updateProjectRows();
 
     if (postsRes.ok) {
@@ -412,6 +478,7 @@ async function init() {
 
     await document.fonts.ready;
     scheduleCardAlignment();
+    openLinkedProject();
   } catch (error) {
     console.error(error);
     projectsList.replaceChildren(
@@ -426,5 +493,5 @@ async function init() {
   }
 }
 
-loadExperience();
+const experienceReady = loadExperience();
 init();

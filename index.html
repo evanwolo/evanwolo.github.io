@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="assets/experience.css">
     <link rel="stylesheet" href="assets/hero.css">
     <link rel="stylesheet" href="assets/live-feed.css">
+    <link rel="stylesheet" href="assets/gallery.css">
   </head>
   <body id="top">
     <main>
@@ -28,7 +29,7 @@
               </ul>
             </section>
           </div>
-          <p class="intro">Engineering software at RIT, managing research computing, systems administration, and data infrastructure. Independently mapping global geopolitics through cartography and archival data analysis focusing on Eastern European statecraft, political epistemology, and Orthodox liturgics.</p>
+          <p class="intro">Software engineering student at RIT with experience engineering and maintaining infrastructure across 200+ Linux research systems at RIT&#39;s Kate Gleason College of Engineering, developing web applications, and building data pipelines. Outside engineering, I research Russian and European history through archival records, historical maps, and genealogical sources, with additional interests in political philosophy and Orthodox liturgical music.</p>
         </div>
         <div class="header-contact">
           <nav class="social-links" aria-label="Contact links">
@@ -46,17 +47,19 @@
         <nav class="site-nav" aria-label="Page sections">
           <a href="#projects-section">Projects</a>
           <a href="#experience-section">Experience</a>
+          <a href="#independent-section">Independent work</a>
           <a href="#education-section">Degrees &amp; Certificates</a>
+          <a href="#gallery-section" hidden>Photos</a>
         </nav>
       </header>
 
       <div class="spotlight-row">
         <section id="project-hero" class="project-hero" aria-labelledby="hero-heading" aria-roledescription="carousel" hidden>
           <div class="hero-toolbar">
-            <h2 id="hero-heading" class="index-heading">Project spotlight</h2>
+            <h2 id="hero-heading" class="index-heading">Feature spotlight</h2>
             <div class="hero-controls">
-              <button class="hero-previous" type="button" aria-label="Previous project" aria-controls="hero-track">&#8592;</button>
-              <button class="hero-next" type="button" aria-label="Next project" aria-controls="hero-track">&#8594;</button>
+              <button class="hero-previous" type="button" aria-label="Previous feature" aria-controls="hero-track">&#8592;</button>
+              <button class="hero-next" type="button" aria-label="Next feature" aria-controls="hero-track">&#8594;</button>
             </div>
           </div>
           <div id="hero-track" class="hero-track"></div>
@@ -65,7 +68,7 @@
 
         <aside id="live-feed" class="live-feed" aria-labelledby="live-feed-heading">
           <div class="live-feed-toolbar">
-            <h2 id="live-feed-heading" class="index-heading">Live feed</h2>
+            <h2 id="live-feed-heading" class="index-heading">Recent activity</h2>
             <span class="live-feed-status" role="status">Loading</span>
           </div>
           <div class="live-feed-panel">
@@ -73,18 +76,16 @@
               <button type="button" data-feed="all" aria-pressed="true" aria-controls="live-feed-content">All</button>
               <button type="button" data-feed="github" aria-pressed="false" aria-controls="live-feed-content">GitHub</button>
               <button type="button" data-feed="posts" aria-pressed="false" aria-controls="live-feed-content">Posts</button>
-              <button type="button" data-feed="cves" aria-pressed="false" aria-controls="live-feed-content">CVEs</button>
             </div>
             <div id="live-feed-content" class="live-feed-content" tabindex="0" role="region" aria-label="Recent updates" aria-busy="true">
               <p class="live-feed-empty">Loading recent updates&hellip;</p>
-              <noscript>Enable JavaScript to load the live feed.</noscript>
+              <noscript>Browse my public work using the GitHub link below.</noscript>
             </div>
             <footer class="live-feed-footer">
-              <p class="live-feed-note">Public activity, personal posts, and CVE disclosures.</p>
+              <p class="live-feed-note">My public development activity and published posts.</p>
               <nav class="live-feed-links" aria-label="Feed sources">
                 <a href="https://github.com/evanwolo?tab=activity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span><span class="feed-sr-only"> (opens in a new tab)</span></a>
                 <a href="#blog-section" class="live-feed-posts-link" hidden>Posts</a>
-                <a href="https://cvefeed.io/rssfeed/latest.xml" target="_blank" rel="noopener noreferrer">CVE RSS <span aria-hidden="true">&#8599;</span><span class="feed-sr-only"> (opens in a new tab)</span></a>
               </nav>
             </footer>
           </div>
@@ -118,8 +119,9 @@
               <div class="education-details">
                 <header class="education-degree-heading">
                   <p class="education-qualification">Bachelor of Science</p>
-                  <h3 id="education-rit-title" class="education-degree">Web &amp; Mobile Computing</h3>
+                  <h3 id="education-rit-title" class="education-degree">Web and Mobile Computing</h3>
                 </header>
+                <p class="education-completion"><span>Expected graduation</span> <time datetime="2026-12">December 2026</time></p>
                 <dl class="education-fields">
                   <div><dt>Concentration</dt><dd>Data Engineering</dd></div>
                   <div><dt>Minor</dt><dd>Economics</dd></div>
@@ -135,11 +137,38 @@
                   <p class="education-qualification">Certificate</p>
                   <h3 id="education-synodal-title" class="education-degree">Conductor&ndash;<wbr>Precentor</h3>
                 </header>
+                <p class="project-context">Conducting, Church Slavonic pronunciation, and traditional Russian Orthodox choral repertoire.</p>
               </div>
             </article>
           </div>
         </section>
       </div>
+
+      <section id="independent-section" aria-labelledby="independent-heading">
+        <h2 id="independent-heading" class="index-heading">Independent Work</h2>
+        <div class="independent-list">
+          <article id="family-history">
+            <h3>Family History &amp; Historical Cartography</h3>
+            <p>Reconstructing my family's history from Imperial Russia through the Russian Revolution, Soviet repression, and eventual emigration to the United States. Research includes Russian military service records, genealogical documents, historical maps, and archival sources. Developing a geographic timeline tracing family movements against major political and military events.</p>
+          </article>
+          <article id="parish-mapping">
+            <h3>Orthodox Parish Mapping</h3>
+            <p>I use parish locations and jurisdictional records to study the geographic distribution of Orthodox communities across church jurisdictions. The <a href="#parish-scraper" data-project-link>parish data warehouse</a> brings those records together for mapping and comparison.</p>
+          </article>
+          <article id="liturgical-music">
+            <h3>Orthodox Liturgical Music</h3>
+            <p>Studied Russian Orthodox liturgical singing through the Synodal School of Liturgical Music, including conducting, Church Slavonic pronunciation, and traditional choral repertoire. Earned the Conductor&ndash;Precentor certificate.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gallery-section" aria-labelledby="gallery-heading" hidden>
+        <h2 id="gallery-heading" class="index-heading">Photo Gallery <span id="gallery-count" hidden></span></h2>
+        <div class="gallery-grid" aria-busy="true">
+          <p class="gallery-message" role="status">Loading photos&hellip;</p>
+          <noscript><p class="gallery-message">Enable JavaScript to view the photo gallery.</p></noscript>
+        </div>
+      </section>
 
       <section id="blog-section" aria-labelledby="blog-heading" hidden></section>
     </main>
@@ -159,9 +188,30 @@
         <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
       </div>
     </footer>
+    <dialog class="photo-viewer" aria-labelledby="photo-viewer-title" aria-describedby="photo-viewer-caption">
+      <div class="photo-viewer-toolbar">
+        <p class="photo-viewer-position" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="photo-viewer-close" type="button" autofocus aria-label="Close photo viewer">Close <span aria-hidden="true">&#215;</span></button>
+      </div>
+      <div class="photo-viewer-stage">
+        <img class="photo-viewer-image" alt="">
+        <p class="photo-viewer-error" role="status" hidden>This photo could not be loaded.</p>
+      </div>
+      <div class="photo-viewer-footer">
+        <div class="photo-viewer-details">
+          <h3 id="photo-viewer-title"></h3>
+          <p id="photo-viewer-caption"></p>
+        </div>
+        <div class="photo-viewer-controls">
+          <button class="photo-viewer-previous" type="button" aria-label="Previous photo">&#8592;</button>
+          <button class="photo-viewer-next" type="button" aria-label="Next photo">&#8594;</button>
+        </div>
+      </div>
+    </dialog>
     <script src="assets/header.js" defer></script>
     <script src="assets/hero.js" defer></script>
     <script src="assets/cards.js" defer></script>
     <script src="assets/live-feed.js" defer></script>
+    <script src="assets/gallery.js" defer></script>
   </body>
 </html>

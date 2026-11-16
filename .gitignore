@@ -3,3 +3,5 @@ Thumbs.db
 Desktop.ini
 *.tmp
 *.log
+__pycache__/
+_site/

@@ -1,22 +1,22 @@
 .spotlight-row {
   display: grid;
   grid-template-columns: minmax(0, 2.5fr) minmax(270px, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 27px;
   min-width: 0;
   flex: 0 0 auto;
 }
 .spotlight-row > * { min-width: 0; }
-.live-feed { container: livefeed / inline-size; }
+.live-feed { container: livefeed / inline-size; display: flex; flex-direction: column; min-height: 0; }
 .live-feed-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 13.5px; min-height: 44px; margin-bottom: var(--section-heading-gap); }
 .live-feed-toolbar .index-heading { margin: 0; }
 .live-feed-status { color: var(--ink-secondary); font-size: var(--type-label); white-space: nowrap; }
-.live-feed-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 480px; border: 1px solid #aaa; background: #f7f7f4; }
+.live-feed-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; flex: 1; min-height: 480px; contain: size; border: 1px solid #aaa; background: #f7f7f4; }
 .live-feed-filters { display: flex; flex-wrap: wrap; gap: 0 13.5px; margin-inline: 18px; border-bottom: 1px solid #bbb; }
 .live-feed-filters button { min-height: 44px; padding: 9px 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary); font: inherit; font-size: var(--type-label); font-weight: var(--weight-label); cursor: pointer; }
 .live-feed-filters button[aria-pressed="true"] { border-bottom-color: var(--ink); color: var(--ink); }
 .live-feed-filters button:hover { color: var(--ink); }
-.live-feed-content { overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; padding: 0 18px; }
+.live-feed-content { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; padding: 0 18px; }
 .live-feed-list { margin: 0; padding: 0; list-style: none; }
 .live-feed-item { min-width: 0; padding: 13.5px 0; border-bottom: 1px solid #ccc; }
 .live-feed-item:last-child { border-bottom: 0; }
@@ -116,6 +116,6 @@
 }
 @media (max-width: 956.25px) {
   .spotlight-row { grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); }
-  .live-feed-panel { height: 405px; }
+  .live-feed-panel { flex: none; height: 405px; min-height: 0; contain: none; }
 }
 @media print { .spotlight-row { display: none; } }

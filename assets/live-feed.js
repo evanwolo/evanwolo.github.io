@@ -38,7 +38,7 @@ function githubFeedItems(events) {
     IssuesEvent: 'issue-opened', IssueCommentEvent: 'comment', ReleaseEvent: 'tag',
     ForkEvent: 'repo-forked', WatchEvent: 'star', PublicEvent: 'repo',
   };
-  return events.flatMap((event) => {
+  const items = events.flatMap((event) => {
     const repository = event.repo?.name;
     const timestamp = Date.parse(event.created_at);
     if (event.public === false || !/^[\w.-]+\/[\w.-]+$/.test(repository || '') || !Number.isFinite(timestamp)) return [];
@@ -54,7 +54,7 @@ function githubFeedItems(events) {
     const reference = ['PushEvent', 'CreateEvent', 'DeleteEvent'].includes(event.type)
       ? feedPlainText(payload.ref).replace(/^refs\/(heads|tags)\//, '') : '';
     return [{
-      id: `github-${event.id}`, source: 'github', timestamp,
+      id: `github-${event.id}`, source: 'github', timestamp, repository, eventType: event.type,
       title: `${action} ${repository.split('/')[1]}`,
       detail: reference ? '' : feedPlainText(detail),
       eventLabel: eventLabels[event.type] || 'Activity',
@@ -65,7 +65,25 @@ function githubFeedItems(events) {
       revision: typeof payload.head === 'string' && /^[a-f\d]{7,64}$/i.test(payload.head) ? payload.head.slice(0, 7) : '',
       url: new URL(url).origin === 'https://github.com' ? url : fallback,
     }];
-  }).sort((a, b) => b.timestamp - a.timestamp).slice(0, 8);
+  }).sort((a, b) => b.timestamp - a.timestamp);
+  // Collapse only matching daily pushes; retain the newest event's time and commit.
+  const groups = new Map();
+  const consolidated = [];
+  for (const item of items) {
+    const key = item.eventType === 'PushEvent'
+      ? JSON.stringify([item.repository, item.reference, new Date(item.timestamp).toISOString().slice(0, 10)]) : null;
+    const existing = key && groups.get(key);
+    if (existing) {
+      existing.pushCount += 1;
+      existing.eventLabel = `${existing.pushCount} pushes`;
+      existing.detail = `${existing.pushCount} public push events on this branch on ${new Date(item.timestamp).toISOString().slice(0, 10)} (UTC). Latest commit shown when available.`;
+    } else {
+      const group = { ...item, pushCount: 1 };
+      consolidated.push(group);
+      if (key) groups.set(key, group);
+    }
+  }
+  return consolidated.slice(0, 8);
 }
 
 function postFeedItems(posts) {

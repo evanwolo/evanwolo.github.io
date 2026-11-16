@@ -1,36 +1,118 @@
 [
   {
     "id": "rit-research-systems",
-    "title": "Research Systems Administrator",
-    "organization": "Rochester Institute of Technology",
+    "title": "Research Systems Administrator Co-op",
+    "organization": "Rochester Institute of Technology, Kate Gleason College of Engineering",
     "context": "Rochester, NY",
     "startDate": "2025-05",
     "endDate": "2026-05",
+    "technologies": [
+      {
+        "name": "Red Hat Enterprise Linux (RHEL)",
+        "icon": "assets/icons/redhat.svg"
+      },
+      {
+        "name": "Ubuntu",
+        "icon": "assets/icons/ubuntu.svg"
+      },
+      {
+        "name": "Ansible",
+        "icon": "assets/icons/ansible.svg"
+      },
+      {
+        "name": "Zabbix",
+        "icon": "assets/icons/zabbix.svg"
+      },
+      {
+        "name": "NVIDIA CUDA",
+        "icon": "assets/icons/nvidia.svg"
+      },
+      {
+        "name": "PyTorch",
+        "icon": "assets/icons/pytorch.svg"
+      }
+    ],
     "metrics": [
-      { "id": "fleet", "value": "200", "label": "Linux systems" },
-      { "id": "access", "value": "48", "label": "FastX nodes" },
-      { "id": "audience", "value": "300", "label": "Concurrent users" }
+      {
+        "id": "fleet",
+        "value": "200+",
+        "label": "Managed systems"
+      },
+      {
+        "id": "access",
+        "value": "48",
+        "label": "Distributed compute nodes"
+      },
+      {
+        "id": "audience",
+        "value": "300+",
+        "label": "Concurrent researchers"
+      }
     ],
     "highlights": [
-      "Automated patching and configuration with Ansible; monitored infrastructure health and availability with Zabbix.",
-      "Supported FastX remote access and SAML / Shibboleth authentication; resolved operating system, networking, storage, and user-access issues.",
-      "Maintained systemd services, DNS, TLS reverse proxies, NFS, containers, and CUDA / PyTorch research environments."
-    ]
+      {
+        "label": "Research infrastructure",
+        "text": "Engineered and maintained Linux infrastructure across 200+ systems supporting RF sensing, AI/ML, robotics, nanofabrication, and HPC research workloads."
+      },
+      {
+        "label": "Distributed computing",
+        "text": "Designed a 48-node distributed compute platform delivering isolated containerized environments and secure remote access to 300+ concurrent researchers."
+      },
+      {
+        "label": "Identity and access",
+        "text": "Implemented SAML 2.0/Shibboleth identity management providing centralized authentication and access control across multi-tenant research systems and web platforms."
+      },
+      {
+        "label": "Automation",
+        "text": "Maintained and extended a collaborative Ansible codebase managing 200+ RHEL and Ubuntu endpoints, repairing existing playbooks, adding provisioning automation, and adapting configuration as infrastructure evolved."
+      },
+      {
+        "label": "Monitoring",
+        "text": "Deployed Zabbix monitoring across 200+ Linux and Windows systems, improving proactive detection of service and resource issues before user impact."
+      }
+    ],
+    "department": "Electrical/Microelectronic Engineering",
+    "summary": "Engineered Linux research infrastructure across 200+ systems at RIT's Kate Gleason College of Engineering. Designed a 48-node distributed compute platform supporting secure, containerized access for 300+ concurrent researchers, with additional work in identity management, Ansible automation, and Zabbix monitoring."
   },
   {
     "id": "robotics-beyond-stem-mentor",
     "title": "Lead STEM Mentor",
     "organization": "Robotics & Beyond",
-    "context": "New Milford, Connecticut",
+    "context": "New Milford, CT",
     "startDate": "2018-06",
     "endDate": "2023-08",
+    "technologies": [
+      {
+        "name": "Java",
+        "icon": "assets/icons/java.svg"
+      },
+      {
+        "name": "Python",
+        "icon": "assets/icons/python.svg"
+      }
+    ],
     "metrics": [
-      { "id": "students", "value": "40", "label": "Students annually" }
+      {
+        "id": "students",
+        "value": "40+",
+        "label": "Students annually"
+      }
     ],
     "highlights": [
-      "Taught Java and Python programming, from object-oriented fundamentals to data structures.",
-      "Mentored students through multi-year robotics projects and applied software development."
+      "Taught Java and Python fundamentals to 40+ students annually and mentored multi-year robotics projects spanning object-oriented programming, data structures, and applied software development."
+    ]
+  },
+  {
+    "id": "new-fairfield-it-intern",
+    "title": "IT Intern",
+    "organization": "New Fairfield Public Schools",
+    "context": "New Fairfield, CT",
+    "startDate": "2022-06",
+    "endDate": "2022-08",
+    "technologies": [],
+    "metrics": [],
+    "highlights": [
+      "Restored classroom computing and A/V systems through hardware diagnosis and repair, minimizing technology-related interruptions to instruction."
     ]
   }
 ]
-

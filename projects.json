@@ -1,4 +1,3 @@
-
 [
   {
     "id": "parish-scraper",
@@ -7,7 +6,7 @@
     "context": "Independent Project",
     "status": "completed",
     "repository": "https://github.com/evanwolo/parish-scraper",
-    "description": "Designed an automated data platform that collects, reconciles, and maps Orthodox parish records from 20 independent directories using Airflow, Python, MySQL, and spatial APIs.",
+    "description": "Built a database of Orthodox parishes by collecting records from 20 independent church directories. Used Python and Airflow to automate data collection, MySQL to store parish information, and geographic APIs to map locations. Developed procedures to identify duplicate records and reconcile inconsistent names and addresses.",
     "technologies": [
       {
         "icon": "assets/icons/airflow.svg",
@@ -20,28 +19,15 @@
       {
         "icon": "assets/icons/mysql.svg",
         "name": "MySQL 8.0"
-      },
-      {
-        "icon": "assets/icons/nodejs.svg",
-        "name": "Node.js"
-      },
-      {
-        "icon": "assets/icons/express.svg",
-        "name": "Express"
-      },
-      {
-        "icon": "assets/icons/vite.svg",
-        "name": "Vite"
       }
     ],
     "tags": [
       "Data Engineering",
-      "Spatial Analytics",
       "ETL",
       "Web Mapping"
     ],
     "problem": "Orthodox parish information is distributed across independent jurisdictional directories with inconsistent naming conventions, geographic coverage, and record formats. Overlapping and incomplete entries make comprehensive searches and geographic analysis difficult.",
-    "contribution": "Designed and implemented the end-to-end data platform, including automated directory scraping, Airflow orchestration, record normalization, duplicate reconciliation, spatial database modeling, API development, and interactive geographic visualization.",
+    "contribution": "Built the directory scrapers, scheduled collection with Airflow, stored parish records in MySQL, and developed a map interface. Added duplicate detection and procedures to reconcile inconsistent names and addresses.",
     "technicalDetails": [
       "Built 20 Python directory scrapers orchestrated through Apache Airflow dynamic task mapping, automating data collection, normalization, and database loading.",
       "Implemented duplicate detection using geographic proximity, name similarity, and source reliability to reconcile overlapping parish records.",
@@ -50,7 +36,7 @@
       "Implemented Voronoi-based geographic analysis to visualize the areas nearest to individual parishes.",
       "Integrated data collection, transformation, storage, and visualization into a unified application architecture."
     ],
-    "outcome": "Created a unified geographic directory for exploring Orthodox parishes, monasteries, and bishops' seats across jurisdictions, supported by automated collection pipelines and spatial analysis.",
+    "outcome": "Created a searchable map of Orthodox parishes, monasteries, and bishops' seats across church jurisdictions.",
     "metrics": [
       {
         "label": "Directory Sources",
@@ -60,7 +46,14 @@
         "label": "Warehouse Dimensions",
         "value": "6"
       }
-    ]
+    ],
+    "summary": "Collected and reconciled Orthodox parish records from 20 church directories using Python, Airflow, and MySQL.",
+    "image": {
+      "src": "proj-photos/parish-etl-map.png",
+      "alt": "Orthodox parish locations and jurisdiction overlays across the United States and Canada.",
+      "width": 2492,
+      "height": 1185
+    }
   },
   {
     "id": "dugouts-and-dragons",
@@ -69,7 +62,7 @@
     "context": "Secure Web Application Development (ISTE 442) | Rochester Institute of Technology",
     "status": "in-development",
     "repository": null,
-    "description": "A multiplayer baseball strategy game built around turn-based decisions, character attributes, and an interactive SVG baseball diamond, with WebSocket communication between players.",
+    "description": "Built a two-player browser game combining baseball strategy with D&D-style character attributes. Used WebSockets to synchronize turns, player actions, and game state between clients. Developed an interactive SVG baseball diamond and server-side logic for managing games, validating actions, and determining outcomes.",
     "technologies": [
       {
         "icon": "assets/icons/java.svg",
@@ -82,10 +75,6 @@
       {
         "icon": "assets/icons/mysql.svg",
         "name": "MySQL"
-      },
-      {
-        "icon": "assets/icons/webassembly.svg",
-        "name": "WebAssembly"
       }
     ],
     "tags": [
@@ -95,22 +84,20 @@
       "Interactive SVG"
     ],
     "problem": "Multiplayer turn-based games require synchronized state across clients, consistent enforcement of game rules, and responsive interfaces. Concurrent player actions must be coordinated to prevent conflicting updates or invalid transitions.",
-    "contribution": "Designed a client-server baseball strategy game combining role-playing attributes with turn-based gameplay. The project incorporates multiplayer session management, real-time communication, and an SVG-based interface for visualizing the baseball diamond and game state.",
+    "contribution": "Developed the two-player game, WebSocket state synchronization, interactive SVG diamond, and server-side action validation.",
     "technicalDetails": [
-      "Designed a two-player baseball strategy game combining turn-based mechanics, character attributes, and roster decisions.",
-      "Designed a client-server architecture supporting player authentication, multiplayer lobbies, and game sessions.",
-      "Planned WebSocket communication for real-time player messaging and synchronized game-state updates.",
-      "Designed server-controlled turn handling to prevent conflicting player actions and enforce valid game transitions.",
-      "Developed an interactive SVG baseball diamond for visualizing game state and player actions.",
-      "Defined a persistent game-state model to support player sessions, rosters, and ongoing matches."
+      "Used WebSockets to synchronize turns, player actions, and game state between clients.",
+      "Developed an interactive SVG baseball diamond.",
+      "Implemented server-side game management, action validation, and outcome calculation."
     ],
-    "outcome": "An in-development secure web application project demonstrating multiplayer architecture, interactive SVG interfaces, and turn-based game-state coordination. Implementation and integration testing remain subject to final project completion.",
+    "outcome": "Built a browser game that coordinates turns and player actions between two clients.",
     "metrics": [
       {
         "label": "Players per Match",
         "value": "2"
       }
-    ]
+    ],
+    "summary": "Built a two-player browser game with baseball strategy, D&D-style attributes, and WebSocket turn synchronization."
   },
   {
     "id": "ecthr-vote-reconstruction",
@@ -119,7 +106,7 @@
     "context": "Data Science Capstone (ISTE 470) | Rochester Institute of Technology",
     "status": "completed",
     "repository": null,
-    "description": "Developed a panel-aware machine learning pipeline to reconstruct missing European Court of Human Rights votes using judicial histories, procedural features, and decision text.",
+    "description": "Built a machine learning pipeline to predict missing judicial votes in European Court of Human Rights cases. Analyzed 10,000 voting records using judges' voting histories, court composition, procedural information, and decision text. Combined statistical predictions with constraints derived from known panel decisions, achieving a public competition score of 0.9033.",
     "technologies": [
       {
         "icon": "assets/icons/python.svg",
@@ -132,20 +119,15 @@
       {
         "icon": "assets/icons/pandas.svg",
         "name": "pandas"
-      },
-      {
-        "icon": "assets/icons/numpy.svg",
-        "name": "NumPy"
       }
     ],
     "tags": [
       "Machine Learning",
-      "Legal Analytics",
-      "NLP",
-      "Vote Reconstruction"
+      "Judicial Votes",
+      "NLP"
     ],
     "problem": "The dataset contains 10,000 judicial votes, including procedural votes whose individual outcomes are not directly recorded. Many test cases involve countries absent from the training data, limiting the reliability of country-specific historical patterns. Predictions must also remain consistent with each judicial panel's recorded outcome and dissent structure.",
-    "contribution": "Designed and implemented a Python prediction pipeline combining judicial voting histories, procedural features, and natural language processing. Rather than predicting each vote independently, the system reconstructs votes jointly within each panel to respect recorded dissent patterns.",
+    "contribution": "Built a Python pipeline using judges' voting histories, court composition, procedural information, and decision text. Combined predictions with constraints from known panel decisions.",
     "technicalDetails": [
       "Developed a panel-aware prediction system that reconstructs individual votes from shared outcomes and dissent records, maintaining consistency across 126 training panels and 51 test panels.",
       "Analyzed 7,517 votes with observable outcomes to estimate judicial voting tendencies, using empirical Bayes smoothing to account for judges with limited voting histories.",
@@ -154,24 +136,65 @@
       "Designed evaluation around generalization to countries absent from the training data, addressing the limitations of country-specific historical patterns.",
       "Produced a reproducible prediction workflow and capstone research paper documenting the methodology, evaluation approach, and results."
     ],
-    "outcome": "Delivered a working prediction pipeline and capstone research paper. The paper reports a public leaderboard score of 0.96266, with additional performance estimates documented separately from independently scored results.",
-    "resultsNote": "The paper reports a public leaderboard score of 0.96266. Its full-test and masked-vote accuracy figures are estimates, and the reported country-held-out validation results require additional experiment artifacts for independent verification.",
+    "outcome": "Produced predictions for missing judicial votes and a capstone research paper. Achieved a public competition score of 0.9033.",
+    "resultsNote": "The public competition score is separate from internal validation estimates; country-held-out results require additional experiment artifacts for independent verification.",
     "metrics": [
       {
         "label": "Judicial Votes",
         "value": "10,000"
       },
       {
-        "label": "Public Leaderboard Score",
-        "value": "0.96266"
+        "label": "Public Competition Score",
+        "value": "0.9033"
+      }
+    ],
+    "summary": "Predicted missing votes in 10,000 European Court of Human Rights voting records; public competition score: 0.9033."
+  },
+  {
+    "id": "sales-intelligence",
+    "name": "AI-Powered Sales Intelligence Platform",
+    "displayName": "AI-Powered Sales Intelligence Platform",
+    "context": "Industry-Sponsored Student Project | Rochester Institute of Technology",
+    "status": "in-development",
+    "repository": null,
+    "summary": "Led six students building an AI-assisted sales application with Azure OpenAI, Azure AI Search, FastAPI, and React.",
+    "description": "Led a six-person student team developing an AI-assisted sales application for an industry sponsor. Used Azure OpenAI and Azure AI Search to retrieve relevant information from historical sales documents and identify similar requests for quotation. Coordinated work across a FastAPI backend, React frontend, and Azure deployment infrastructure.",
+    "methods": "Azure OpenAI / Azure AI Search / FastAPI / React",
+    "technologies": [
+      {
+        "name": "Azure OpenAI",
+        "icon": "assets/icons/azure-openai.svg"
       },
       {
-        "label": "Training Panels",
-        "value": "126"
+        "name": "Azure AI Search",
+        "icon": "assets/icons/azure-ai-search.svg"
       },
       {
-        "label": "Test Panels",
-        "value": "51"
+        "name": "FastAPI",
+        "icon": "assets/icons/fastapi.svg"
+      },
+      {
+        "name": "React",
+        "icon": "assets/icons/react.svg"
+      }
+    ],
+    "tags": [
+      "Document Retrieval",
+      "Sales Applications",
+      "Team Leadership"
+    ],
+    "problem": "The sponsor needed to retrieve information from historical sales documents and find similar requests for quotation.",
+    "contribution": "Led a six-person student team. Coordinated the FastAPI backend, React frontend, and Azure deployment infrastructure, using Azure OpenAI and Azure AI Search for document retrieval.",
+    "outcome": "Developing an AI-assisted sales application for an external industry sponsor.",
+    "technicalDetails": [
+      "Used Azure OpenAI and Azure AI Search to retrieve relevant historical sales information.",
+      "Built retrieval for similar requests for quotation.",
+      "Coordinated backend, frontend, and deployment work across six students."
+    ],
+    "metrics": [
+      {
+        "label": "Student Team Members",
+        "value": "6"
       }
     ]
   },
@@ -182,7 +205,7 @@
     "context": "Independent Project",
     "status": "completed",
     "repository": "https://github.com/evanwolo/keeper-league",
-    "description": "Built a fantasy baseball analytics dashboard integrating league rosters, player statistics, and six projection systems, with automated data refreshes and team rankings.",
+    "description": "Built a fantasy baseball dashboard that combines player statistics, league rosters, and multiple projection models. Added automated data updates, player comparisons, roster analysis, and projected team standings.",
     "technologies": [
       {
         "icon": "assets/icons/javascript.svg",
@@ -204,7 +227,7 @@
       "Team Rankings"
     ],
     "problem": "Fantasy baseball projections vary between models, while actual player performance changes throughout the season. Evaluating competing rosters requires combining independent data sources into a consistent analytical framework rather than relying on a single projection system.",
-    "contribution": "Built the data integration and ranking pipeline connecting Fantrax league rosters with FanGraphs player statistics and projections. Developed the dashboard, implemented team-strength calculations, and automated recurring data collection through GitHub Actions.",
+    "contribution": "Connected Fantrax rosters with FanGraphs statistics and projections. Built player comparisons, roster analysis, and projected standings, with scheduled data updates through GitHub Actions.",
     "technicalDetails": [
       "Integrated Fantrax league rosters with FanGraphs player statistics and projections, reconciling data from separate sources into a consistent analytical dashboard.",
       "Developed team-ranking calculations using six projection systems alongside observed player performance to compare roster strength throughout the season.",
@@ -212,7 +235,7 @@
       "Automated scheduled data collection and refreshes through GitHub Actions, reducing manual maintenance and keeping rankings aligned with updated statistics.",
       "Built a centralized interface for reviewing team composition, player projections, and changes in relative league strength."
     ],
-    "outcome": "Delivered a fantasy baseball analytics dashboard allowing league members to compare roster strength across multiple projection systems and track changes in team rankings throughout the season.",
+    "outcome": "Created a dashboard for comparing players and rosters across six projection systems.",
     "metrics": [
       {
         "label": "Projection Systems",
@@ -222,6 +245,7 @@
         "label": "Automated Updates",
         "value": "GitHub Actions"
       }
-    ]
+    ],
+    "summary": "Combined league rosters, player statistics, and six projection models in a fantasy baseball dashboard."
   }
 ]

@@ -1,0 +1,66 @@
+name: Publish site and sync photos
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: scripts/requirements-gallery.txt
+      - run: python -m pip install -r scripts/requirements-gallery.txt
+      - name: Check gallery sync
+        run: python -m unittest discover -s tests -v
+      - name: Prepare static site
+        run: |
+          mkdir _site
+          cp index.html projects.json posts.json experience.json gallery.json _site/
+          cp -R assets _site/assets
+          cp -R proj-photos _site/proj-photos
+          touch _site/.nojekyll
+      - name: Sync Google Drive photos
+        env:
+          GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
+        run: |
+          if [ -n "$GOOGLE_DRIVE_API_KEY" ]; then
+            python scripts/sync_gallery.py --output _site
+          else
+            echo '::warning::Add the GOOGLE_DRIVE_API_KEY Actions secret to enable photo sync. Publishing with the empty gallery.'
+          fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
