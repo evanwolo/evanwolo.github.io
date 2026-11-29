@@ -38,12 +38,12 @@
   min-width: 0;
   min-height: 480px;
   overflow: hidden;
-  border: 1px solid #aaa;
-  background: #f2f2ef;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-background);
   color: #333;
   transition: flex-basis 560ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms ease, color 280ms ease;
 }
-.hero-panel.is-active { flex-basis: var(--hero-expanded-width); background: #262626; border-color: #262626; color: #fff; }
+.hero-panel.is-active { flex-basis: var(--hero-expanded-width); background: var(--panel-active); border-color: var(--panel-active); color: #fff; }
 .hero-trigger {
   position: absolute;
   inset: 0;

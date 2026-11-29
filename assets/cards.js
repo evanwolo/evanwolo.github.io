@@ -121,8 +121,9 @@ function buildProjectCard(project) {
     'aria-expanded': 'false',
     'aria-controls': `${id}-details`,
   });
-  const heading = el('span', { className: 'project-heading' }, [
+  const heading = el('div', { className: 'project-heading' }, [
     openButton,
+    buildProjectImage(project.image),
     el(
       'span',
       { className: 'technologies' },
@@ -142,7 +143,6 @@ function buildProjectCard(project) {
       className: project.image?.src ? 'flip-front has-project-image' : 'flip-front',
     },
     [
-      buildProjectImage(project.image),
       heading,
     ]
   );
@@ -335,7 +335,6 @@ function renderExperience(experience) {
         entry.context ? el('p', { className: 'experience-scope', textContent: entry.context }) : null,
       ]),
     ]);
-    const metrics = entry.metrics || [];
     return el('article', { id: `experience-${entry.id}`, className: 'experience-entry', 'aria-labelledby': titleId }, [
       el('div', { className: 'experience-meta' }, [
         period,
@@ -347,12 +346,6 @@ function renderExperience(experience) {
       ]),
       el('div', { className: 'experience-record' }, [
         heading,
-        metrics.length ? el('dl', { className: 'experience-metrics' }, metrics.map((item) =>
-          el('div', {}, [
-            el('dt', { textContent: item.label }),
-            el('dd', { textContent: item.value }),
-          ])
-        )) : null,
         (entry.highlights || []).length ? el('ul', { className: 'experience-highlights' },
           entry.highlights.map((highlight) => typeof highlight === 'string'
             ? el('li', { textContent: highlight })
@@ -456,6 +449,15 @@ async function init() {
     if (!projectsRes.ok) throw new Error(`Failed to load projects.json (${projectsRes.status})`);
     const projects = await projectsRes.json();
     projectsList.replaceChildren(...projects.map(buildProjectCard));
+    if (projectsList.hasAttribute('data-portfolio-link')) {
+      projectsList.append(el('article', { className: 'project all-projects-card' }, [
+        el('a', { className: 'all-projects-link', href: 'portfolio.html' }, [
+          el('h3', { className: 'project-title', textContent: 'All projects' }),
+          el('p', { className: 'project-summary', textContent: 'Browse the full portfolio of engineering, data, and research projects.' }),
+          el('span', { className: 'all-projects-action', textContent: 'View portfolio \u2192' }),
+        ]),
+      ]));
+    }
     function openLinkedProject() {
       const card = document.getElementById(window.location.hash.slice(1));
       if (!card?.classList.contains('flip-card')) return;
@@ -468,7 +470,9 @@ async function init() {
         if (link.hash === window.location.hash) openLinkedProject();
       });
     });
-    renderFeatureSpotlight(projects, await experienceReady);
+    if (typeof renderFeatureSpotlight === 'function') {
+      renderFeatureSpotlight(projects, await experienceReady);
+    }
     updateProjectRows();
 
     if (postsRes.ok) {

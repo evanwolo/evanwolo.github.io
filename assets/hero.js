@@ -30,8 +30,13 @@ function renderFeatureSpotlight(projects, experience = []) {
     href: `#${article.id}`,
     linkLabel: 'Read more',
   }));
-  // Always lead with the most recent professional experience.
-  const features = [...experienceFeatures, ...projectFeatures.slice(0, 1), ...independentFeatures, ...projectFeatures.slice(1)];
+  // Lead with the newest role, alternating roles and projects in their existing order.
+  const features = [];
+  for (let index = 0; index < Math.max(experienceFeatures.length, projectFeatures.length); index += 1) {
+    if (experienceFeatures[index]) features.push(experienceFeatures[index]);
+    if (projectFeatures[index]) features.push(projectFeatures[index]);
+  }
+  features.push(...independentFeatures);
   const hero = document.getElementById('project-hero');
   if (!hero || !features.length) return;
 
