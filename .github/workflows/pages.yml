@@ -26,15 +26,19 @@ jobs:
           cache: pip
           cache-dependency-path: scripts/requirements-gallery.txt
       - run: python -m pip install -r scripts/requirements-gallery.txt
-      - name: Check gallery sync
+      - name: Check sync scripts
         run: python -m unittest discover -s tests -v
       - name: Prepare static site
         run: |
           mkdir _site
-          cp index.html projects.json posts.json experience.json gallery.json _site/
+          cp index.html portfolio.html projects.json posts.json experience.json gallery.json _site/
           cp -R assets _site/assets
           cp -R proj-photos _site/proj-photos
           touch _site/.nojekyll
+      - name: Sync public GitHub projects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/sync_projects.py --output _site
       - name: Sync Google Drive photos
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}

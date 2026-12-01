@@ -209,9 +209,10 @@ function buildProjectCard(project) {
         textContent: 'View full-size project image',
       }) : null,
       ...sections,
+      !sections.length ? el('p', { textContent: description }) : null,
       project.resultsNote ? el('p', { className: 'results-note', textContent: project.resultsNote }) : null,
-      techContext,
-      detailsBox,
+      tools || technologies.length ? techContext : null,
+      overviewItems.length || technicalItems.length ? detailsBox : null,
     ]
   );
 

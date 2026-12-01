@@ -154,6 +154,18 @@ h2 {
 
 main > section { margin: 0; }
 
+.github-heatmap {
+  overflow-x: auto;
+  padding: 18px;
+  border: 1px solid var(--panel-border);
+  background: #fff;
+}
+
+.github-heatmap a { display: block; min-width: 600px; }
+.github-heatmap img { display: block; width: 100%; height: auto; }
+.github-heatmap-source { margin-top: 6.75px; font-size: var(--type-small); }
+.github-heatmap:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
 p { margin: 0; }
 b, strong { font-weight: var(--weight-label); }
 
