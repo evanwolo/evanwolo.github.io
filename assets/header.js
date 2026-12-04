@@ -7,22 +7,13 @@
   const intro = header?.querySelector('.intro');
   if (!name || !intro) return;
 
-  const text = intro.firstChild;
-  const range = document.createRange();
   const context = document.createElement('canvas').getContext('2d');
+  if (!context) return;
 
   function fitIdentity() {
-    // Measure complete words on the rendered first line, excluding trailing space.
-    range.setStart(text, 0);
-    let end = 0;
-    for (const word of text.textContent.matchAll(/\S+/g)) {
-      range.setEnd(text, word.index + word[0].length);
-      if (range.getClientRects().length > 1) break;
-      end = word.index + word[0].length;
-    }
-    if (!end) return;
-    range.setEnd(text, end);
-    const width = range.getBoundingClientRect().width;
+    // Use layout width rather than justified text, whose word spacing varies.
+    const mobile = window.matchMedia('(max-width: 675px)').matches;
+    const width = mobile ? header.clientWidth : intro.clientWidth;
     if (!width) return;
 
     // Fit the visible name glyphs without stretching the font or its spacing.
@@ -30,9 +21,11 @@
     context.font = `${style.fontWeight} 100px ${style.fontFamily}`;
     const ink = context.measureText(name.textContent);
     const spacing = (parseFloat(style.letterSpacing) || 0) * (name.textContent.length - 1);
-    const fontSize = (width - spacing) * 100 / (ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight);
+    const inkWidth = ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight;
+    const fontSize = Math.min((width - spacing) * 100 / inkWidth, mobile ? Infinity : 73.125);
+    const identityWidth = Math.min(width, inkWidth * fontSize / 100 + spacing);
     header.style.setProperty('--profile-fitted-name-size', `${fontSize}px`);
-    identity.style.setProperty('--profile-identity-width', `${width}px`);
+    identity.style.setProperty('--profile-identity-width', `${identityWidth}px`);
 
     identity.classList.add('is-fitted');
   }

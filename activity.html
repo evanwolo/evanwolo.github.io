@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Recent development activity and published posts.">
+    <title>Activity | Evan Wologodzew</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/live-feed.css">
+    <link rel="stylesheet" href="assets/pages.css">
+  </head>
+  <body id="top" class="detail-page">
+    <header class="subpage-header" aria-label="Site header">
+      <a class="subpage-name" href="index.html" aria-label="Evan Wologodzew — home">Evan Wologodzew</a>
+            <section class="profile-flags" aria-label="Flags">
+              <ul class="flag-list">
+                <li><img class="flag-us" src="assets/flags/american_pixel_profile.svg" width="150" height="100" alt="United States flag" title="United States"></li>
+                <li><img src="assets/flags/connecticut_exact_pixel.svg" width="33" height="26" alt="Connecticut flag" title="Connecticut"></li>
+                <li><img src="assets/flags/athos_pixel_flag.svg" width="150" height="100" alt="Mount Athos flag" title="Mount Athos"></li>
+                <li><img src="assets/flags/christ_flag.svg" width="160" height="90" alt="Christ flag" title="Christ"></li>
+                <li><img src="assets/flags/rit_flag.svg" width="72" height="48" alt="RIT flag" title="Rochester Institute of Technology (RIT)"></li>
+                <li><img src="assets/flags/appeal_to_heaven_pixel_flag.svg" width="192" height="128" alt="An Appeal to Heaven flag" title="An Appeal to Heaven"></li>
+              </ul>
+            </section>
+    </header>
+    <main>
+      <header class="portfolio-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">~/evanwolo</a></li>
+            <li><span aria-current="page">activity.log</span></li>
+          </ol>
+        </nav>
+        <h1>Activity</h1>
+        <p>Recent development activity and published posts.</p>
+      </header>
+        <aside id="live-feed" class="live-feed" aria-labelledby="live-feed-heading">
+          <div class="live-feed-toolbar">
+            <h2 id="live-feed-heading" class="index-heading">Recent activity</h2>
+            <span class="live-feed-status" role="status">Loading</span>
+          </div>
+          <div class="live-feed-panel">
+            <div class="live-feed-filters" role="group" aria-label="Filter updates">
+              <button type="button" data-feed="all" aria-pressed="true" aria-controls="live-feed-content">All</button>
+              <button type="button" data-feed="github" aria-pressed="false" aria-controls="live-feed-content">GitHub</button>
+              <button type="button" data-feed="posts" aria-pressed="false" aria-controls="live-feed-content">Posts</button>
+            </div>
+            <div id="live-feed-content" class="live-feed-content" tabindex="0" role="region" aria-label="Recent updates" aria-busy="true">
+              <p class="live-feed-empty">Loading recent updates&hellip;</p>
+              <noscript>Browse my public work using the GitHub link below.</noscript>
+            </div>
+            <footer class="live-feed-footer">
+              <p class="live-feed-note">My public development activity and published posts.</p>
+              <nav class="live-feed-links" aria-label="Feed sources">
+                <a href="https://github.com/evanwolo?tab=activity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span><span class="feed-sr-only"> (opens in a new tab)</span></a>
+                <a href="#blog-section" class="live-feed-posts-link" hidden>Posts</a>
+              </nav>
+            </footer>
+          </div>
+        </aside>
+      <section id="github-contributions" aria-labelledby="github-contributions-heading">
+        <h2 id="github-contributions-heading" class="index-heading">GitHub Contributions</h2>
+        <div class="github-heatmap" tabindex="0" role="region" aria-label="GitHub contribution calendar, scroll horizontally on small screens">
+          <a href="https://github.com/evanwolo?tab=overview" aria-label="View evanwolo's contribution activity on GitHub">
+            <img src="https://ghchart.rshah.org/444444/evanwolo" width="722" height="112" loading="lazy" decoding="async" alt="GitHub contribution heatmap for evanwolo over the past year">
+          </a>
+        </div>
+        <p class="github-heatmap-source"><a href="https://github.com/evanwolo?tab=overview">View contributions on GitHub &#8599;</a></p>
+      </section>
+
+      <section id="blog-section" aria-labelledby="blog-heading" hidden></section>
+    </main>
+    <footer class="site-footer" aria-label="Site footer">
+      <div class="footer-identity">
+        <p class="footer-label">Engineering / Data / Research</p>
+        <p class="footer-name">Evan<br>Wologodzew</p>
+      </div>
+      <nav class="footer-contact" aria-label="Footer contact links">
+        <p class="footer-label">Contact</p>
+        <a href="mailto:emweee@rit.edu">Email <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/evanwolo">GitHub <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://linkedin.com/in/evanwolo">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Evan Wologodzew</p>
+        <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+      </div>
+    </footer>
+
+    <script src="assets/cards.js" defer></script>
+    <script src="assets/live-feed.js" defer></script>
+  </body>
+</html>

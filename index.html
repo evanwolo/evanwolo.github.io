@@ -3,14 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Data science and engineering projects by Evan Wologodzew, including judicial vote reconstruction, Orthodox parish mapping, and fantasy baseball analytics.">
-    <title>Evan Wologodzew | Data Science &amp; Engineering</title>
+    <meta name="description" content="Evan Wologodzew — software engineering, data, and independent research. Explore the directory.">
+    <title>Evan Wologodzew</title>
     <link rel="preload" href="assets/fonts/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
-    <link rel="stylesheet" href="assets/experience.css">
-    <link rel="stylesheet" href="assets/hero.css">
-    <link rel="stylesheet" href="assets/live-feed.css">
-    <link rel="stylesheet" href="assets/gallery.css">
+    <link rel="stylesheet" href="assets/directory.css">
   </head>
   <body id="top">
     <main>
@@ -20,7 +17,7 @@
             <h1>Evan Wologodzew</h1>
             <section class="profile-flags" aria-label="Flags">
               <ul class="flag-list">
-                <li><img class="flag-us" src="assets/flags/american_pixel_profile.svg" width="190" height="100" alt="United States flag" title="United States"></li>
+                <li><img class="flag-us" src="assets/flags/american_pixel_profile.svg" width="150" height="100" alt="United States flag" title="United States"></li>
                 <li><img src="assets/flags/connecticut_exact_pixel.svg" width="33" height="26" alt="Connecticut flag" title="Connecticut"></li>
                 <li><img src="assets/flags/athos_pixel_flag.svg" width="150" height="100" alt="Mount Athos flag" title="Mount Athos"></li>
                 <li><img src="assets/flags/christ_flag.svg" width="160" height="90" alt="Christ flag" title="Christ"></li>
@@ -44,143 +41,22 @@
             </a>
           </nav>
         </div>
-        <nav class="site-nav" aria-label="Page sections">
-          <a href="#experience-section">Experience</a>
-          <a href="#education-section">Degrees &amp; Certificates</a>
-          <a href="#projects-section">Projects</a>
-          <a href="#independent-section">Independent work</a>
-          <a href="#gallery-section" hidden>Photos</a>
-        </nav>
+
       </header>
 
-      <div class="spotlight-row">
-        <section id="project-hero" class="project-hero" aria-labelledby="hero-heading" aria-roledescription="carousel" hidden>
-          <div class="hero-toolbar">
-            <h2 id="hero-heading" class="index-heading">Feature spotlight</h2>
-            <div class="hero-controls">
-              <button class="hero-previous" type="button" aria-label="Previous feature" aria-controls="hero-track">&#8592;</button>
-              <button class="hero-next" type="button" aria-label="Next feature" aria-controls="hero-track">&#8594;</button>
-            </div>
-          </div>
-          <div id="hero-track" class="hero-track"></div>
-          <p class="hero-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
-        </section>
+      <nav class="directory" aria-label="Personal site directory">
+        <h2 class="index-heading">Personal directory <span>06 sections</span></h2>
+        <p class="root"><span class="root-mark" aria-hidden="true">~</span> /evanwolo/</p>
+        <ul class="tree">
+          <li><a href="about.html"><span class="filename">about.md</span><span class="annotation">A little context</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="experience.html"><span class="filename folder">experience/</span><span class="annotation">Work &amp; education</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="portfolio.html"><span class="filename folder">projects/</span><span class="annotation">Things I’ve built</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="research.html"><span class="filename folder">research/</span><span class="annotation">Independent pursuits</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="activity.html"><span class="filename">activity.log</span><span class="annotation">Recent updates</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="photos.html"><span class="filename folder">photos/</span><span class="annotation">Through the lens</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
 
-        <aside id="live-feed" class="live-feed" aria-labelledby="live-feed-heading">
-          <div class="live-feed-toolbar">
-            <h2 id="live-feed-heading" class="index-heading">Recent activity</h2>
-            <span class="live-feed-status" role="status">Loading</span>
-          </div>
-          <div class="live-feed-panel">
-            <div class="live-feed-filters" role="group" aria-label="Filter updates">
-              <button type="button" data-feed="all" aria-pressed="true" aria-controls="live-feed-content">All</button>
-              <button type="button" data-feed="github" aria-pressed="false" aria-controls="live-feed-content">GitHub</button>
-              <button type="button" data-feed="posts" aria-pressed="false" aria-controls="live-feed-content">Posts</button>
-            </div>
-            <div id="live-feed-content" class="live-feed-content" tabindex="0" role="region" aria-label="Recent updates" aria-busy="true">
-              <p class="live-feed-empty">Loading recent updates&hellip;</p>
-              <noscript>Browse my public work using the GitHub link below.</noscript>
-            </div>
-            <footer class="live-feed-footer">
-              <p class="live-feed-note">My public development activity and published posts.</p>
-              <nav class="live-feed-links" aria-label="Feed sources">
-                <a href="https://github.com/evanwolo?tab=activity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span><span class="feed-sr-only"> (opens in a new tab)</span></a>
-                <a href="#blog-section" class="live-feed-posts-link" hidden>Posts</a>
-              </nav>
-            </footer>
-          </div>
-        </aside>
-      </div>
-
-      <section id="github-contributions" aria-labelledby="github-contributions-heading">
-        <h2 id="github-contributions-heading" class="index-heading">GitHub Contributions</h2>
-        <div class="github-heatmap" tabindex="0" role="region" aria-label="GitHub contribution calendar, scroll horizontally on small screens">
-          <a href="https://github.com/evanwolo?tab=overview" aria-label="View evanwolo's contribution activity on GitHub">
-            <img src="https://ghchart.rshah.org/444444/evanwolo" width="722" height="112" loading="lazy" decoding="async" alt="GitHub contribution heatmap for evanwolo over the past year">
-          </a>
-        </div>
-        <p class="github-heatmap-source"><a href="https://github.com/evanwolo?tab=overview">View contributions on GitHub &#8599;</a></p>
-      </section>
-
-      <div class="career-columns">
-        <section id="experience-section" aria-labelledby="experience-heading">
-          <h2 id="experience-heading" class="index-heading">Professional Experience <span id="experience-count"></span></h2>
-          <div class="experience-list">
-            <noscript><p class="project-context">Enable JavaScript to view experience.</p></noscript>
-          </div>
-        </section>
-
-        <section id="education-section" aria-labelledby="education-heading">
-          <h2 id="education-heading" class="index-heading">Degrees &amp; Certificates <span>02 credentials</span></h2>
-          <div class="education-list">
-            <article class="education-entry" aria-labelledby="education-rit-title" aria-describedby="education-rit-institution">
-              <div class="education-institution">
-                <img id="education-rit-institution" class="education-logo education-logo-rit" src="assets/icons/RIT_rgb_vert_k.png" width="276" height="323" alt="Rochester Institute of Technology">
-              </div>
-              <div class="education-details">
-                <header class="education-degree-heading">
-                  <p class="education-qualification">Bachelor of Science</p>
-                  <h3 id="education-rit-title" class="education-degree">Web and Mobile Computing</h3>
-                </header>
-                <p class="education-completion"><span>Expected graduation</span> <time datetime="2026-12">December 2026</time></p>
-                <dl class="education-fields">
-                  <div><dt>Concentration</dt><dd>Data Engineering</dd></div>
-                  <div><dt>Minor</dt><dd>Economics</dd></div>
-                </dl>
-              </div>
-            </article>
-            <article class="education-entry education-certificate" aria-labelledby="education-synodal-title" aria-describedby="education-synodal-institution">
-              <div class="education-institution">
-                <img id="education-synodal-institution" class="education-logo education-logo-sslm" src="assets/sslm.png" width="500" height="168" alt="Synodal School of Liturgical Music">
-              </div>
-              <div class="education-details">
-                <header class="education-degree-heading">
-                  <p class="education-qualification">Certificate</p>
-                  <h3 id="education-synodal-title" class="education-degree">Conductor&ndash;<wbr>Precentor</h3>
-                </header>
-                <p class="project-context">Conducting, Church Slavonic pronunciation, and traditional Russian Orthodox choral repertoire.</p>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
-
-      <section id="projects-section" aria-labelledby="projects-heading">
-        <h2 id="projects-heading" class="index-heading">Selected Work <span id="project-count">Projects</span></h2>
-        <div class="projects-list" data-portfolio-link>
-          <noscript>
-            <p class="project-context">Browse my projects on <a href="https://github.com/evanwolo">GitHub</a>.</p>
-          </noscript>
-        </div>
-      </section>
-
-      <section id="independent-section" aria-labelledby="independent-heading">
-        <h2 id="independent-heading" class="index-heading">Independent Work</h2>
-        <div class="independent-list">
-          <article id="family-history">
-            <h3>Family History &amp; Historical Cartography</h3>
-            <p>Reconstructing my family's history from Imperial Russia through the Russian Revolution, Soviet repression, and eventual emigration to the United States. Research includes Russian military service records, genealogical documents, historical maps, and archival sources. Developing a geographic timeline tracing family movements against major political and military events.</p>
-          </article>
-          <article id="parish-mapping">
-            <h3>Orthodox Parish Mapping</h3>
-            <p>I use parish locations and jurisdictional records to study the geographic distribution of Orthodox communities across church jurisdictions. The <a href="#parish-scraper" data-project-link>parish data warehouse</a> brings those records together for mapping and comparison.</p>
-          </article>
-          <article id="liturgical-music">
-            <h3>Orthodox Liturgical Music</h3>
-            <p>Studied Russian Orthodox liturgical singing through the Synodal School of Liturgical Music, including conducting, Church Slavonic pronunciation, and traditional choral repertoire. Earned the Conductor&ndash;Precentor certificate.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="gallery-section" aria-labelledby="gallery-heading" hidden>
-        <h2 id="gallery-heading" class="index-heading">Photo Gallery <span id="gallery-count" hidden></span></h2>
-        <div class="gallery-grid" aria-busy="true">
-          <p class="gallery-message" role="status">Loading photos&hellip;</p>
-          <noscript><p class="gallery-message">Enable JavaScript to view the photo gallery.</p></noscript>
-        </div>
-      </section>
-
-      <section id="blog-section" aria-labelledby="blog-heading" hidden></section>
     </main>
     <footer class="site-footer" aria-label="Site footer">
       <div class="footer-identity">
@@ -198,31 +74,7 @@
         <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
       </div>
     </footer>
-    <dialog class="photo-viewer" aria-labelledby="photo-viewer-title" aria-describedby="photo-viewer-caption">
-      <div class="photo-viewer-toolbar">
-        <p class="photo-viewer-position" role="status" aria-live="polite" aria-atomic="true"></p>
-        <button class="photo-viewer-close" type="button" autofocus aria-label="Close photo viewer">Close <span aria-hidden="true">&#215;</span></button>
-      </div>
-      <div class="photo-viewer-stage">
-        <img class="photo-viewer-image" alt="">
-        <p class="photo-viewer-error" role="status" hidden>This photo could not be loaded.</p>
-      </div>
-      <div class="photo-viewer-footer">
-        <div class="photo-viewer-details">
-          <h3 id="photo-viewer-title"></h3>
-          <p id="photo-viewer-caption"></p>
-        </div>
-        <div class="photo-viewer-controls">
-          <button class="photo-viewer-previous" type="button" aria-label="Previous photo">&#8592;</button>
-          <button class="photo-viewer-next" type="button" aria-label="Next photo">&#8594;</button>
-        </div>
-      </div>
-    </dialog>
     <script src="assets/header.js" defer></script>
     <script src="assets/motion.js" defer></script>
-    <script src="assets/hero.js" defer></script>
-    <script src="assets/cards.js" defer></script>
-    <script src="assets/live-feed.js" defer></script>
-    <script src="assets/gallery.js" defer></script>
   </body>
 </html>

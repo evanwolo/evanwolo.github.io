@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A collection of photographs.">
+    <title>Photos | Evan Wologodzew</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/gallery.css">
+    <link rel="stylesheet" href="assets/pages.css">
+  </head>
+  <body id="top" class="detail-page">
+    <header class="subpage-header" aria-label="Site header">
+      <a class="subpage-name" href="index.html" aria-label="Evan Wologodzew — home">Evan Wologodzew</a>
+            <section class="profile-flags" aria-label="Flags">
+              <ul class="flag-list">
+                <li><img class="flag-us" src="assets/flags/american_pixel_profile.svg" width="150" height="100" alt="United States flag" title="United States"></li>
+                <li><img src="assets/flags/connecticut_exact_pixel.svg" width="33" height="26" alt="Connecticut flag" title="Connecticut"></li>
+                <li><img src="assets/flags/athos_pixel_flag.svg" width="150" height="100" alt="Mount Athos flag" title="Mount Athos"></li>
+                <li><img src="assets/flags/christ_flag.svg" width="160" height="90" alt="Christ flag" title="Christ"></li>
+                <li><img src="assets/flags/rit_flag.svg" width="72" height="48" alt="RIT flag" title="Rochester Institute of Technology (RIT)"></li>
+                <li><img src="assets/flags/appeal_to_heaven_pixel_flag.svg" width="192" height="128" alt="An Appeal to Heaven flag" title="An Appeal to Heaven"></li>
+              </ul>
+            </section>
+    </header>
+    <main>
+      <header class="portfolio-header">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">~/evanwolo</a></li>
+            <li><span aria-current="page">photos/</span></li>
+          </ol>
+        </nav>
+        <h1>Photos</h1>
+        <p>A collection of photographs.</p>
+      </header>
+      <section id="gallery-section" aria-labelledby="gallery-heading">
+        <h2 id="gallery-heading" class="index-heading">Photo Gallery <span id="gallery-count" hidden></span></h2>
+        <div class="gallery-grid" aria-busy="true">
+          <p class="gallery-message" role="status">Loading photos&hellip;</p>
+          <noscript><p class="gallery-message">Enable JavaScript to view the photo gallery.</p></noscript>
+        </div>
+      </section>
+
+
+    </main>
+    <footer class="site-footer" aria-label="Site footer">
+      <div class="footer-identity">
+        <p class="footer-label">Engineering / Data / Research</p>
+        <p class="footer-name">Evan<br>Wologodzew</p>
+      </div>
+      <nav class="footer-contact" aria-label="Footer contact links">
+        <p class="footer-label">Contact</p>
+        <a href="mailto:emweee@rit.edu">Email <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/evanwolo">GitHub <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://linkedin.com/in/evanwolo">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Evan Wologodzew</p>
+        <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+      </div>
+    </footer>
+    <dialog class="photo-viewer" aria-labelledby="photo-viewer-title" aria-describedby="photo-viewer-caption">
+      <div class="photo-viewer-toolbar">
+        <p class="photo-viewer-position" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="photo-viewer-close" type="button" autofocus aria-label="Close photo viewer">Close <span aria-hidden="true">&#215;</span></button>
+      </div>
+      <div class="photo-viewer-stage">
+        <img class="photo-viewer-image" alt="">
+        <p class="photo-viewer-error" role="status" hidden>This photo could not be loaded.</p>
+      </div>
+      <div class="photo-viewer-footer">
+        <div class="photo-viewer-details">
+          <h3 id="photo-viewer-title"></h3>
+          <p id="photo-viewer-caption"></p>
+        </div>
+        <div class="photo-viewer-controls">
+          <button class="photo-viewer-previous" type="button" aria-label="Previous photo">&#8592;</button>
+          <button class="photo-viewer-next" type="button" aria-label="Next photo">&#8594;</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="assets/gallery.js" defer></script>
+  </body>
+</html>

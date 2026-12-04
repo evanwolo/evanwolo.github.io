@@ -3,24 +3,56 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Engineering, data, and research projects by Evan Wologodzew.">
+    <meta name="description" content="Engineering, data, and research projects. Select a project to explore its background, implementation, and results.">
     <title>Portfolio | Evan Wologodzew</title>
-    <link rel="preload" href="assets/fonts/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/hero.css">
+    <link rel="stylesheet" href="assets/pages.css">
   </head>
-  <body id="top">
+  <body id="top" class="detail-page">
+    <header class="subpage-header" aria-label="Site header">
+      <a class="subpage-name" href="index.html" aria-label="Evan Wologodzew — home">Evan Wologodzew</a>
+            <section class="profile-flags" aria-label="Flags">
+              <ul class="flag-list">
+                <li><img class="flag-us" src="assets/flags/american_pixel_profile.svg" width="150" height="100" alt="United States flag" title="United States"></li>
+                <li><img src="assets/flags/connecticut_exact_pixel.svg" width="33" height="26" alt="Connecticut flag" title="Connecticut"></li>
+                <li><img src="assets/flags/athos_pixel_flag.svg" width="150" height="100" alt="Mount Athos flag" title="Mount Athos"></li>
+                <li><img src="assets/flags/christ_flag.svg" width="160" height="90" alt="Christ flag" title="Christ"></li>
+                <li><img src="assets/flags/rit_flag.svg" width="72" height="48" alt="RIT flag" title="Rochester Institute of Technology (RIT)"></li>
+                <li><img src="assets/flags/appeal_to_heaven_pixel_flag.svg" width="192" height="128" alt="An Appeal to Heaven flag" title="An Appeal to Heaven"></li>
+              </ul>
+            </section>
+    </header>
     <main>
       <header class="portfolio-header">
-        <nav aria-label="Page navigation"><a href="index.html">&larr; Evan Wologodzew / Home</a></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">~/evanwolo</a></li>
+            <li><span aria-current="page">projects/</span></li>
+          </ol>
+        </nav>
         <h1>Portfolio</h1>
         <p>Engineering, data, and research projects. Select a project to explore its background, implementation, and results.</p>
       </header>
+        <section id="project-hero" class="project-hero" aria-labelledby="hero-heading" aria-roledescription="carousel" hidden>
+          <div class="hero-toolbar">
+            <h2 id="hero-heading" class="index-heading">Feature spotlight</h2>
+            <div class="hero-controls">
+              <button class="hero-previous" type="button" aria-label="Previous feature" aria-controls="hero-track">&#8592;</button>
+              <button class="hero-next" type="button" aria-label="Next feature" aria-controls="hero-track">&#8594;</button>
+            </div>
+          </div>
+          <div id="hero-track" class="hero-track"></div>
+          <p class="hero-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
       <section id="projects-section" aria-labelledby="projects-heading">
         <h2 id="projects-heading" class="index-heading">All projects <span id="project-count" aria-live="polite">Loading projects&hellip;</span></h2>
         <div class="projects-list">
           <noscript><p>Enable JavaScript to view the portfolio, or browse my projects on <a href="https://github.com/evanwolo">GitHub</a>.</p></noscript>
         </div>
       </section>
+
     </main>
     <footer class="site-footer" aria-label="Site footer">
       <div class="footer-identity">
@@ -29,15 +61,17 @@
       </div>
       <nav class="footer-contact" aria-label="Footer contact links">
         <p class="footer-label">Contact</p>
-        <a href="mailto:emweee@rit.edu">Email &nearr;</a>
-        <a href="https://github.com/evanwolo">GitHub &nearr;</a>
-        <a href="https://linkedin.com/in/evanwolo">LinkedIn &nearr;</a>
+        <a href="mailto:emweee@rit.edu">Email <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://github.com/evanwolo">GitHub <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://linkedin.com/in/evanwolo">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       </nav>
       <div class="footer-bottom">
         <p>&copy; 2026 Evan Wologodzew</p>
-        <a href="#top">Back to top &uarr;</a>
+        <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
       </div>
     </footer>
+
+    <script src="assets/hero.js" defer></script>
     <script src="assets/cards.js" defer></script>
   </body>
 </html>

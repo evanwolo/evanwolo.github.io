@@ -1,6 +1,6 @@
 /* Dated resume entries, sized to the section rather than the viewport. */
 #experience-section { container: experience / inline-size; }
-.experience-list { display: grid; gap: 9px; }
+.experience-list { display: grid; gap: 13.5px; }
 .experience-entry {
   display: grid;
   grid-template-columns: 153px minmax(0, 1fr);
