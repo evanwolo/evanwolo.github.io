@@ -365,6 +365,7 @@ a:focus-visible {
 }
 @media (max-width: 675px) {
   :root { --section-gap: 18px; }
+  .intro { text-align: left; hyphens: none; }
   .site-header {
     --profile-scale: 1;
     --profile-name-font-size: var(--profile-fitted-name-size, clamp(28px, 9vw, 60px));
