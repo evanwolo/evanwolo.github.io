@@ -6,8 +6,10 @@ main { gap: 13.5px; }
 .tree { --tree-junction: 27px; margin: 0 0 0 6px; padding: 0; list-style: none; }
 .tree li { position: relative; padding-left: 27px; }
 .tree li::before { content: ""; position: absolute; left: 0; top: var(--tree-junction); width: 18px; border-top: 2px solid var(--ink-secondary); }
-.tree li::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ink-secondary); }
-.tree li:last-child::after { height: var(--tree-junction); bottom: auto; }
+.tree li::after { content: ""; position: absolute; left: 0; top: calc(var(--tree-junction) - 12px); height: 24px; border-left: 2px solid var(--ink-secondary); }
+.tree li:last-child::after { height: 12px; }
+.tree > li::after { top: 0; bottom: 0; height: auto; }
+.tree > li:last-child::after { height: var(--tree-junction); bottom: auto; }
 .tree a { display: grid; grid-template-columns: clamp(220px, 24vw, 320px) minmax(0, 1fr) 27px; align-items: center; gap: 13.5px; min-height: 54px; padding: 9px; text-decoration: none; }
 .filename { font-family: inherit; font-size: var(--type-title); font-weight: var(--weight-heading); line-height: 1.2; }
 .annotation { color: var(--ink-secondary); text-align: right; }
