@@ -169,7 +169,7 @@ main > section { margin: 0; }
 p { margin: 0; }
 b, strong { font-weight: var(--weight-label); }
 
-.intro { margin: calc(6.75px * var(--profile-scale)) 0 0; color: var(--ink-secondary); max-width: 58ch; font-size: calc(var(--type-body) * var(--profile-scale)); }
+.intro { margin: calc(6.75px * var(--profile-scale)) 0 0; color: var(--ink-secondary); max-width: 58ch; font-size: calc(var(--type-body) * var(--profile-scale) * 0.95); }
 .site-header {
   --profile-scale: 1.25;
   --profile-name-font-size: var(--profile-fitted-name-size, clamp(calc(42.75px * var(--profile-scale)), calc(5.625vw * var(--profile-scale)), calc(58.5px * var(--profile-scale))));
