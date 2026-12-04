@@ -388,7 +388,7 @@ a:focus-visible {
 @media (max-width: 675px) { .post-date { padding-top: 0; } }
 .news-feed { border-top: var(--divider); }
 .feed-entry { display: grid; grid-template-columns: 112.5px minmax(0, 1fr); gap: 27px; padding: 27px 0; border-bottom: var(--divider); }
-.feed-date { font-family: ui-monospace, monospace; font-size: var(--type-label); font-weight: var(--weight-label); color: var(--ink-secondary); padding-top: 4.5px; }
+.feed-date { font-family: inherit; font-size: var(--type-label); font-weight: var(--weight-label); color: var(--ink-secondary); padding-top: 4.5px; }
 .feed-content { position: relative; border-left: 1.125px solid #bbb; padding-left: 24.75px; min-width: 0; overflow-wrap: anywhere; }
 .feed-content::before { content: ''; position: absolute; left: -4.5px; top: 9px; width: 7.875px; height: 7.875px; background: #333; border-radius: 50%; }
 .feed-content .project-tags { margin: 0 0 9px; }

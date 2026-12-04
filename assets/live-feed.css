@@ -93,7 +93,7 @@
 .live-feed-item-github .live-feed-meta time { margin-left: auto; }
 .live-feed-item-github .live-feed-title { color: var(--fgColor-accent); font-size: var(--type-small); font-weight: var(--weight-label); line-height: 1.35; }
 .live-feed-item-github .live-feed-detail { margin-top: 6.75px; color: var(--fgColor-muted); font-size: var(--type-label); line-height: 1.45; }
-.live-feed-git-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4.5px 6.75px; margin-top: 6.75px; color: var(--fgColor-muted); font-family: var(--fontStack-monospace); font-size: var(--type-label); line-height: 1.4; }
+.live-feed-git-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4.5px 6.75px; margin-top: 6.75px; color: var(--fgColor-muted); font-family: inherit; font-size: var(--type-label); line-height: 1.4; }
 .live-feed-ref { display: inline-flex; align-items: center; gap: var(--base-size-4); min-width: 0; max-width: 100%; padding: 2px var(--base-size-4); border-radius: var(--borderRadius-medium); background: var(--bgColor-accent-muted); color: var(--fgColor-accent); }
 .live-feed-ref > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .live-feed-revision { padding: 2px var(--base-size-4); border-radius: var(--borderRadius-medium); background: var(--bgColor-muted); font: inherit; color: var(--fgColor-muted); }

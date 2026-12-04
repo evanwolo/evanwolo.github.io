@@ -35,7 +35,7 @@
   padding: 0 0 18px;
   border-bottom: var(--divider);
 }
-.breadcrumbs { grid-area: breadcrumbs; min-width: 0; font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: var(--type-small); }
+.breadcrumbs { grid-area: breadcrumbs; min-width: 0; font-family: inherit; font-size: var(--type-small); }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 9px; margin: 0; padding: 0; list-style: none; }
 .breadcrumbs li { display: inline-flex; align-items: center; min-height: 44px; }
 .breadcrumbs li + li::before { content: "/"; margin-right: 9px; color: var(--ink-secondary); }
