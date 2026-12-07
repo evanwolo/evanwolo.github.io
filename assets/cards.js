@@ -370,15 +370,25 @@ function formatMonthYear(isoMonth) {
 
 async function loadExperience() {
   const section = document.getElementById('experience-section');
-  if (!section) return;
   try {
     const response = await fetch('experience.json');
     if (!response.ok) throw new Error(`Failed to load experience.json (${response.status})`);
     const experience = await response.json();
+    if (!section) return experience;
     renderExperience(experience);
+    const scrollToExperience = () => {
+      const id = window.location.hash.slice(1);
+      const target = document.getElementById(id);
+      if (target?.classList.contains('experience-entry')) {
+        requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+      }
+    };
+    window.addEventListener('hashchange', scrollToExperience);
+    scrollToExperience();
     return experience;
   } catch (error) {
     console.error(error);
+    if (!section) return [];
     section.hidden = false;
     section.querySelector('.experience-list').replaceChildren(
       el('p', { className: 'project-context', textContent: 'Unable to load experience. Please try again later.' })
