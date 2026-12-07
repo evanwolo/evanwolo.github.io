@@ -19,7 +19,7 @@ function renderFeatureSpotlight(projects, experience = []) {
     period: entry.startDate && entry.endDate ? { start: entry.startDate, end: entry.endDate } : null,
     technologies: entry.technologies,
     metrics: entry.metrics,
-    href: `#experience-${entry.id}`,
+    href: `experience.html#experience-${entry.id}`,
     linkLabel: 'View experience',
   }));
   const independentFeatures = [...document.querySelectorAll('.independent-list article')].map((article) => ({
